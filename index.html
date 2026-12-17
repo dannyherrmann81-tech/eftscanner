@@ -162,7 +162,7 @@
           <label class="text-[10px] text-slate-400">Alarmtyp<select id="alert-direction" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"><option value="above">Kurs steigt über</option><option value="below">Kurs fällt unter</option></select></label>
           <label class="text-[10px] text-slate-400">Zielkurs<input id="alert-price" type="number" min="0.0001" step="0.0001" placeholder="z. B. 170" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label>
         </div>
-        <button type="button" id="btn-add-alert" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">Benachrichtigungen erlauben & Alarm speichern</button>
+        <button type="button" id="btn-add-alert" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">Benachrichtigungen erlauben &amp; Alarm speichern</button>
         <div id="alerts-list" class="space-y-2 text-xs"></div>
       </div>
 
@@ -244,16 +244,16 @@
         <div>
           <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Echte Marktdaten · Twelve Data</span>
           <h2 class="text-base font-bold text-white">Kursdatenquelle verbinden</h2>
-          <p class="text-[11px] text-slate-400 mt-1">Lädt historische Tageskerzen (Open/High/Low/Close/Volumen) und aktualisiert Kurs, 52-Wochen-Hoch sowie SMA50/SMA200 aus den gelieferten Daten. Für korrekte Euro-Anzeigen bitte ein EUR-Handelssymbol verwenden.</p>
+          <p class="text-[11px] text-slate-400 mt-1">Lädt historische Tageskerzen (Open/High/Low/Close/Volumen) und aktualisiert Kurs, 52-Wochen-Hoch sowie SMA50/SMA200 aus den gelieferten Daten. Bei US-Tickern wie NVDA oder SPY wird die gelieferte Währung (z. B. USD) automatisch übernommen.</p>
         </div>
         <label class="block text-xs text-slate-300">Twelve Data API-Key
           <input id="td-api-key" type="password" autocomplete="off" placeholder="API-Key hier einfügen" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
         </label>
         <div class="grid grid-cols-2 gap-2">
           <label class="block text-xs text-slate-300">Symbol für ausgewählten ETF
-            <input id="td-symbol" type="text" placeholder="z. B. SPY oder VWCE:XETR" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+            <input id="td-symbol" type="text" placeholder="z. B. NVDA, SPY oder VWCE:XETR" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
           </label>
-          <label class="block text-xs text-slate-300">Handelswährung
+          <label class="block text-xs text-slate-300">Bevorzugte Handelswährung
             <select id="td-currency" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
               <option value="EUR">EUR</option>
               <option value="USD">USD</option>
@@ -274,7 +274,7 @@
       <div class="glass rounded-2xl p-4 border border-cyan-500/35 space-y-3">
         <div>
           <span class="text-[10px] uppercase tracking-wider font-bold text-cyan-400">Kurschronik · lokale Dokumentation</span>
-          <h2 class="text-base font-bold text-white">Verlauf, Hochs/Tiefs & Szenarien</h2>
+          <h2 class="text-base font-bold text-white">Verlauf, Hochs/Tiefs &amp; Szenarien</h2>
           <p class="text-[11px] text-slate-400 mt-1">Erfasse Kursstände mit Datum, Ereignis und Notiz. Das Diagramm markiert dokumentierte Hochs und Tiefs. Die Daten bleiben lokal in diesem Browser.</p>
         </div>
         <label class="block text-xs text-slate-300">ETF auswählen<select id="chart-etf-select" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"></select></label>
@@ -289,13 +289,13 @@
       <div class="glass rounded-2xl p-4 space-y-3">
         <h3 class="text-sm font-bold text-white">Kursstand oder Ereignis dokumentieren</h3>
         <div class="grid grid-cols-2 gap-2">
-          <label class="text-[10px] text-slate-400">Datum & Uhrzeit<input id="obs-date" type="datetime-local" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label>
-          <label class="text-[10px] text-slate-400">Kurs (€)<input id="obs-price" type="number" min="0.0001" step="0.0001" placeholder="z. B. 163,42" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label>
+          <label class="text-[10px] text-slate-400">Datum &amp; Uhrzeit<input id="obs-date" type="datetime-local" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label>
+          <label class="text-[10px] text-slate-400">Kurs<input id="obs-price" type="number" min="0.0001" step="0.0001" placeholder="z. B. 163,42" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label>
           <label class="text-[10px] text-slate-400">Markierung<select id="obs-kind" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"><option value="normal">Beobachtung</option><option value="high">Wichtiges Hoch</option><option value="low">Wichtiges Tief</option><option value="event">Ereignis / Signal</option></select></label>
           <label class="text-[10px] text-slate-400">Quelle<input id="obs-source" type="text" placeholder="z. B. Broker / manuell" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label>
         </div>
         <textarea id="obs-note" rows="2" placeholder="Was ist passiert? Nachricht, Marktbewegung, Kauf-/Verkaufsgrund ..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></textarea>
-        <button type="button" id="btn-add-observation" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs">Beobachtung speichern & Diagramm aktualisieren</button>
+        <button type="button" id="btn-add-observation" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs">Beobachtung speichern &amp; Diagramm aktualisieren</button>
         <div id="observation-list" class="space-y-2"></div>
       </div>
       <div class="glass rounded-2xl p-4 border border-amber-500/30 space-y-3">
@@ -482,13 +482,12 @@
 
     let sparplanMode = false;
     let activeCatalystIdx = 0;
-    let isRunning = true;
     let currentView = "scanner";
     let activeDetailId = null;
     let detailChart = null;
     let historyChart = null;
     let chartObservations = loadJSON("etf_v5_observations", []);
-    let marketHistory = (() => { try { const x=JSON.parse(localStorage.getItem("etf_v6_market_history") || "{}"); return x && typeof x === "object" && !Array.isArray(x) ? x : {}; } catch(e) { return {}; } })();
+    let marketHistory = (() => { try { const x = JSON.parse(localStorage.getItem("etf_v6_market_history") || "{}"); return x && typeof x === "object" && !Array.isArray(x) ? x : {}; } catch(e) { return {}; } })();
     let marketSettings = (() => { try { return JSON.parse(localStorage.getItem("etf_v6_market_settings") || "{}"); } catch(e) { return {}; } })();
 
     function loadJSON(key, fallback) {
@@ -585,7 +584,7 @@
             <p class="text-xs text-slate-200 leading-relaxed"><strong>Einschätzung:</strong> ${c.verdict}</p>
             <p class="text-[11px] text-amber-200/90 leading-relaxed"><strong>Warn-Check:</strong> ${c.warning}</p>
             <div class="flex flex-wrap gap-2 pt-1">
-              <button type="button" data-etf-id="${e.id}" class="etf-card px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-emerald-300">${e.wkn} ansehen (${e.price.toFixed(2).replace(".", ",")} €)</button>
+              <button type="button" data-etf-id="${e.id}" class="etf-card px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-emerald-300">${e.wkn} ansehen (${e.price.toFixed(2).replace(".", ",")} ${e.currency || "€"})</button>
               <button type="button" data-log-rebound="${e.id}" class="btn-log-rebound px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-xs font-bold text-cyan-300">+ Als Rebound loggen</button>
             </div>
           </div>
@@ -716,7 +715,7 @@
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
             <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">52W-Hoch</span><strong>${e.high52w.toFixed(2).replace(".", ",")} ${cur} (${d52}%)</strong></div>
-            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">SMA 50 / SMA 200</span><strong>${e.sma50.toFixed(0)} / ${e.sma200.toFixed(0)} ${cur}</strong></div>
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">SMA 50 / SMA 200</span><strong>${e.sma50.toFixed(2)} / ${e.sma200.toFixed(2)} ${cur}</strong></div>
             <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">TER / Spread</span><strong>${e.ter} / ${e.spread}</strong></div>
             <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">Fondsvolumen</span><strong>${e.fundSize}</strong></div>
           </div>
@@ -857,80 +856,146 @@
 
     function applyStoredMarketData() {
       etfs.forEach(e => {
-        const rows=marketHistory[e.id] || []; if(!rows.length) return;
-        const closes=rows.map(x=>Number(x.close)).filter(x=>Number.isFinite(x)&&x>0); if(!closes.length) return;
-        const avg=n=>closes.length>=n?closes.slice(-n).reduce((a,b)=>a+b,0)/n:closes.reduce((a,b)=>a+b,0);
-        const recent=rows.slice(-252); const highs=recent.map(x=>Number(x.high)).filter(Number.isFinite);
-        e.price=closes[closes.length-1]; e.currency=(rows[rows.length-1].currency||"EUR"); e.marketDataSource="Twelve Data"; e.marketDataAt=rows[rows.length-1].datetime;
-        if(highs.length) e.high52w=Math.max(...highs);
-        e.sma50=avg(50); e.sma200=avg(200); e.series=closes.slice(-20);
-        if(closes.length>1) e.lastTickPct=(closes[closes.length-1]/closes[closes.length-2]-1)*100;
+        const rows = marketHistory[e.id] || [];
+        if (!rows.length) return;
+        const closes = rows.map(x => Number(x.close)).filter(x => Number.isFinite(x) && x > 0);
+        if (!closes.length) return;
+        const avg = n => closes.length >= n ? closes.slice(-n).reduce((a,b)=>a+b,0)/n : closes.reduce((a,b)=>a+b,0)/closes.length;
+        const recent = rows.slice(-252);
+        const highs = recent.map(x => Number(x.high)).filter(Number.isFinite);
+        e.price = closes[closes.length - 1];
+        e.currency = (rows[rows.length - 1].currency || "EUR");
+        e.marketDataSource = "Twelve Data";
+        e.marketDataAt = rows[rows.length - 1].datetime;
+        if (highs.length) e.high52w = Math.max(...highs);
+        e.sma50 = avg(50);
+        e.sma200 = avg(200);
+        e.series = closes.slice(-20);
+        if (closes.length > 1) e.lastTickPct = (closes[closes.length - 1] / closes[closes.length - 2] - 1) * 100;
       });
-      if(etfs.some(e=>e.marketDataSource)) { const b=document.getElementById("engine-badge"); if(b) { b.textContent="ECHTE TAGESDATEN VERFÜGBAR"; b.className="px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300"; } }
+      if (etfs.some(e => e.marketDataSource)) {
+        const b = document.getElementById("engine-badge");
+        if (b) {
+          b.textContent = "ECHTE TAGESDATEN VERFÜGBAR";
+          b.className = "px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300";
+        }
+      }
     }
-    function saveMarketHistory() { try { localStorage.setItem("etf_v6_market_history", JSON.stringify(marketHistory)); } catch(e) { setMarketStatus("Speichern fehlgeschlagen: Browser-Speicher ist möglicherweise voll.", true); } }
-    function setMarketStatus(message, isError=false) {
-      const el=document.getElementById("market-data-status"); if(!el) return;
-      el.textContent=message; el.className="text-[11px] bg-slate-950 border rounded-lg p-2 "+(isError?"text-rose-300 border-rose-500/40":"text-slate-300 border-slate-800");
+
+    function saveMarketHistory() {
+      try { localStorage.setItem("etf_v6_market_history", JSON.stringify(marketHistory)); }
+      catch(e) { setMarketStatus("Speichern fehlgeschlagen: Browser-Speicher ist möglicherweise voll.", true); }
     }
+
+    function setMarketStatus(message, isError = false) {
+      const el = document.getElementById("market-data-status");
+      if (!el) return;
+      el.textContent = message;
+      el.className = "text-[11px] bg-slate-950 border rounded-lg p-2 " + (isError ? "text-rose-300 border-rose-500/40" : "text-slate-300 border-slate-800");
+    }
+
     function loadMarketSettingsForSelection() {
-      const id=document.getElementById("chart-etf-select").value || etfs[0].id;
-      const cfg=marketSettings[id] || {};
-      document.getElementById("td-api-key").value=marketSettings.apiKey || "";
-      document.getElementById("td-symbol").value=cfg.symbol || "";
-      document.getElementById("td-currency").value=cfg.currency || "EUR";
-      const hist=marketHistory[id];
-      if(hist && hist.length) setMarketStatus(`${hist.length} echte Tagesdaten gespeichert. Letzter Datenpunkt: ${hist[hist.length-1].datetime}. Quelle: Twelve Data.`);
-      else setMarketStatus("Noch keine Kursdaten für diesen ETF geladen. API-Key und Börsensymbol eintragen.");
+      const id = document.getElementById("chart-etf-select").value || etfs[0].id;
+      const cfg = marketSettings[id] || {};
+      document.getElementById("td-api-key").value = marketSettings.apiKey || "";
+      document.getElementById("td-symbol").value = cfg.symbol || "";
+      document.getElementById("td-currency").value = cfg.currency || "EUR";
+      const hist = marketHistory[id];
+      if (hist && hist.length) {
+        setMarketStatus(`${hist.length} echte Tagesdaten gespeichert. Letzter Datenpunkt: ${hist[hist.length - 1].datetime}. Quelle: Twelve Data.`);
+      } else {
+        setMarketStatus("Noch keine Kursdaten für diesen ETF geladen. API-Key und Börsensymbol eintragen.");
+      }
     }
+
     function saveMarketSettings() {
-      const id=document.getElementById("chart-etf-select").value || etfs[0].id;
-      const apiKey=document.getElementById("td-api-key").value.trim();
-      const symbol=document.getElementById("td-symbol").value.trim();
-      const currency=document.getElementById("td-currency").value;
-      if(!apiKey || !symbol) { setMarketStatus("Bitte API-Key und Börsensymbol eintragen.", true); return false; }
-      marketSettings.apiKey=apiKey; marketSettings[id]={...(marketSettings[id]||{}),symbol,currency};
-      try { localStorage.setItem("etf_v6_market_settings", JSON.stringify(marketSettings)); } catch(e) { setMarketStatus("Einstellungen konnten nicht gespeichert werden.", true); return false; }
-      setMarketStatus(`Einstellungen für ${id.toUpperCase()} gespeichert. Symbol: ${symbol} · ${currency}.`); return true;
+      const id = document.getElementById("chart-etf-select").value || etfs[0].id;
+      const apiKey = document.getElementById("td-api-key").value.trim();
+      const symbol = document.getElementById("td-symbol").value.trim();
+      const currency = document.getElementById("td-currency").value;
+      if (!apiKey || !symbol) { setMarketStatus("Bitte API-Key und Börsensymbol eintragen.", true); return false; }
+      marketSettings.apiKey = apiKey;
+      marketSettings[id] = { ...(marketSettings[id] || {}), symbol, currency };
+      try { localStorage.setItem("etf_v6_market_settings", JSON.stringify(marketSettings)); }
+      catch(e) { setMarketStatus("Einstellungen konnten nicht gespeichert werden.", true); return false; }
+      setMarketStatus(`Einstellungen für ${id.toUpperCase()} gespeichert. Symbol: ${symbol} · ${currency}.`);
+      return true;
     }
+
     async function fetchMarketData() {
-      if(!saveMarketSettings()) return;
-      const id=document.getElementById("chart-etf-select").value || etfs[0].id;
-      const cfg=marketSettings[id], key=marketSettings.apiKey;
-      const btn=document.getElementById("btn-fetch-market-data"); btn.disabled=true; btn.textContent="Lade Daten …";
+      if (!saveMarketSettings()) return;
+      const id = document.getElementById("chart-etf-select").value || etfs[0].id;
+      const cfg = marketSettings[id];
+      const key = marketSettings.apiKey;
+      const btn = document.getElementById("btn-fetch-market-data");
+      btn.disabled = true;
+      btn.textContent = "Lade Daten …";
       setMarketStatus(`Verbinde mit Twelve Data für ${cfg.symbol} …`);
       try {
-        const url=new URL("https://api.twelvedata.com/time_series");
-        url.searchParams.set("symbol",cfg.symbol);
-        url.searchParams.set("interval","1day");
-        url.searchParams.set("outputsize","500");
-        url.searchParams.set("apikey",key);
-        const response=await fetch(url.toString(), {headers:{"Accept":"application/json"}});
-        if(!response.ok) throw new Error(`HTTP ${response.status}`);
-        const json=await response.json();
-        if(json.status==="error" || json.code || !Array.isArray(json.values)) throw new Error(json.message || json.msg || "Keine Kursdaten erhalten. Symbol/API-Key/Tarif prüfen.");
-        const metaCurrency=(json.meta && json.meta.currency) ? String(json.meta.currency).toUpperCase() : cfg.currency;
-        if(metaCurrency!==cfg.currency) throw new Error(`Währungsabweichung: Anbieter meldet ${metaCurrency}, ausgewählt ist ${cfg.currency}. Bitte Handelswährung auf ${metaCurrency} stellen oder eine passende Börsennotierung wählen.`);
-        const rows=json.values.map(v=>({datetime:v.datetime,open:Number(v.open),high:Number(v.high),low:Number(v.low),close:Number(v.close),volume:Number(v.volume)||0,source:"Twelve Data",currency:metaCurrency})).filter(v=>v.datetime && Number.isFinite(v.close) && v.close>0).reverse();
-        if(rows.length<2) throw new Error("Zu wenige gültige Tagesdaten erhalten.");
-        marketHistory[id]=rows; saveMarketHistory();
-        const e=etfs.find(x=>x.id===id);
-        if(e) {
-          const closes=rows.map(x=>x.close), latest=rows[rows.length-1];
-          e.price=latest.close; e.currency=metaCurrency; e.marketDataSource="Twelve Data"; e.marketDataAt=latest.datetime;
-          e.high52w=Math.max(...rows.slice(-252).map(x=>x.high));
-          const avg=n=>closes.length>=n?closes.slice(-n).reduce((a,b)=>a+b,0)/n:null;
-          e.sma50=avg(50) ?? avg(closes.length); e.sma200=avg(200) ?? avg(closes.length);
-          e.series=closes.slice(-20); e.lastTickPct=rows.length>1?((latest.close/rows[rows.length-2].close)-1)*100:0;
+        const url = new URL("https://api.twelvedata.com/time_series");
+        url.searchParams.set("symbol", cfg.symbol);
+        url.searchParams.set("interval", "1day");
+        url.searchParams.set("outputsize", "500");
+        url.searchParams.set("apikey", key);
+        const response = await fetch(url.toString(), { headers: { "Accept": "application/json" } });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} für Symbol "${cfg.symbol}" (Endpunkt/Symbol/Tarif prüfen)`);
+        }
+        const json = await response.json();
+        if (json.status === "error" || json.code || !Array.isArray(json.values)) {
+          throw new Error(json.message || json.msg || "Keine Kursdaten erhalten. Symbol/API-Key/Tarif prüfen.");
+        }
+        const apiCurrency = (json.meta && json.meta.currency) ? String(json.meta.currency).toUpperCase() : cfg.currency;
+        const currencyNote = apiCurrency !== cfg.currency
+          ? `Hinweis: ${cfg.symbol} liefert ${apiCurrency} (Auswahl war ${cfg.currency}) – Anzeige auf ${apiCurrency} angepasst.`
+          : "";
+
+        const rows = json.values.map(v => ({
+          datetime: v.datetime,
+          open: Number(v.open),
+          high: Number(v.high),
+          low: Number(v.low),
+          close: Number(v.close),
+          volume: Number(v.volume) || 0,
+          source: "Twelve Data",
+          currency: apiCurrency
+        })).filter(v => v.datetime && Number.isFinite(v.close) && v.close > 0).reverse();
+
+        if (rows.length < 2) throw new Error("Zu wenige gültige Tagesdaten erhalten.");
+        marketHistory[id] = rows;
+        saveMarketHistory();
+
+        const e = etfs.find(x => x.id === id);
+        if (e) {
+          const closes = rows.map(x => x.close);
+          const latest = rows[rows.length - 1];
+          e.price = latest.close;
+          e.currency = apiCurrency;
+          e.marketDataSource = "Twelve Data";
+          e.marketDataAt = latest.datetime;
+          e.high52w = Math.max(...rows.slice(-252).map(x => x.high));
+          const avg = n => closes.length >= n ? closes.slice(-n).reduce((a,b)=>a+b,0)/n : null;
+          e.sma50 = avg(50) ?? avg(closes.length);
+          e.sma200 = avg(200) ?? avg(closes.length);
+          e.series = closes.slice(-20);
+          e.lastTickPct = rows.length > 1 ? ((latest.close / rows[rows.length - 2].close) - 1) * 100 : 0;
           checkPriceAlerts(id, latest.close);
           renderTradePrep();
         }
-        const topBadge=document.getElementById("engine-badge"); if(topBadge){topBadge.textContent="ECHTE TAGESDATEN VERFÜGBAR";topBadge.className="px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300";}
-        setMarketStatus(`${rows.length} Tageskerzen geladen. Letzter Schlusskurs: ${rows[rows.length-1].close.toFixed(4)} ${metaCurrency} (${rows[rows.length-1].datetime}). 52W-Hoch und SMA50/SMA200 neu berechnet. Datenquelle: Twelve Data.`);
-        renderChartbook(); renderScanner();
+        const topBadge = document.getElementById("engine-badge");
+        if (topBadge) {
+          topBadge.textContent = "ECHTE TAGESDATEN VERFÜGBAR";
+          topBadge.className = "px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300";
+        }
+        setMarketStatus(`${rows.length} Tageskerzen geladen. Letzter Schlusskurs: ${rows[rows.length - 1].close.toFixed(4)} ${apiCurrency} (${rows[rows.length - 1].datetime}). ${currencyNote}`);
+        renderChartbook();
+        renderScanner();
       } catch(err) {
         setMarketStatus(`Kursabruf fehlgeschlagen: ${err.message}. Prüfe API-Key, Symbolformat, Tarif/Limit und ob der Anbieter Browserzugriffe erlaubt.`, true);
-      } finally { btn.disabled=false; btn.textContent="Kurse jetzt laden"; }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Kurse jetzt laden";
+      }
     }
 
     function renderChartbook() {
@@ -979,10 +1044,17 @@
     }
 
     function renderScenario(e) {
-      const hist=marketHistory[e.id]||[]; const base = hist.length ? Number(hist[hist.length-1].close) : Number(e.price), rate = Number(document.getElementById("scenario-return").value), years = Math.max(1,Math.min(30,Number(document.getElementById("scenario-years").value)||5));
+      const hist = marketHistory[e.id] || [];
+      const base = hist.length ? Number(hist[hist.length - 1].close) : Number(e.price);
+      const rate = Number(document.getElementById("scenario-return").value);
+      const years = Math.max(1, Math.min(30, Number(document.getElementById("scenario-years").value) || 5));
       const cur = e.currency || "€";
-      const values = [{name:"Negativ · −5 % p.a.",r:-5,cls:"text-rose-300"},{name:`Annahme · ${rate}% p.a.`,r:rate,cls:"text-cyan-300"},{name:"Positiv · +8 % p.a.",r:8,cls:"text-emerald-300"}];
-      document.getElementById("scenario-results").innerHTML = values.map(v=>`<div class="bg-slate-950 border border-slate-800 rounded-lg p-2"><span class="${v.cls} block font-bold">${v.name}</span><strong class="text-white block mt-1">${(base*Math.pow(1+v.r/100,years)).toFixed(2).replace(".",",")} ${cur}</strong><span class="text-slate-500">in ${years} J.</span></div>`).join("");
+      const values = [
+        { name: "Negativ · −5 % p.a.", r: -5, cls: "text-rose-300" },
+        { name: `Annahme · ${rate}% p.a.`, r: rate, cls: "text-cyan-300" },
+        { name: "Positiv · +8 % p.a.", r: 8, cls: "text-emerald-300" }
+      ];
+      document.getElementById("scenario-results").innerHTML = values.map(v => `<div class="bg-slate-950 border border-slate-800 rounded-lg p-2"><span class="${v.cls} block font-bold">${v.name}</span><strong class="text-white block mt-1">${(base * Math.pow(1 + v.r / 100, years)).toFixed(2).replace(".", ",")} ${cur}</strong><span class="text-slate-500">in ${years} J.</span></div>`).join("");
     }
 
     function switchTab(tab) {
@@ -998,7 +1070,7 @@
       if (tab === "scanner") renderScanner();
       if (tab === "rebound") { updateCustomReboundCheck(); renderReboundCards(); }
       if (tab === "logbook") renderLogbook();
-      if (tab === "chartbook") { populateChartEtfs(); renderChartbook(); }
+      if (tab === "chartbook") { populateChartEtfs(); loadMarketSettingsForSelection(); renderChartbook(); }
       if (tab === "depot") renderDepot();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1008,14 +1080,25 @@
     document.getElementById("chart-etf-select").addEventListener("change", () => { loadMarketSettingsForSelection(); renderChartbook(); });
     document.getElementById("btn-save-market-settings").addEventListener("click", saveMarketSettings);
     document.getElementById("btn-fetch-market-data").addEventListener("click", fetchMarketData);
-    ["scenario-return","scenario-years"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{const e=etfs.find(x=>x.id===document.getElementById("chart-etf-select").value)||etfs[0];renderScenario(e);}));
-    document.getElementById("btn-add-observation").addEventListener("click",()=>{
-      const etfId=document.getElementById("chart-etf-select").value; const price=Number(document.getElementById("obs-price").value); const at=document.getElementById("obs-date").value;
-      if(!Number.isFinite(price)||price<=0||!at){alert("Bitte Datum und einen gültigen Kurs über 0 eingeben.");return;}
-      chartObservations.push({id:"obs-"+Date.now(),etfId,price,at:new Date(at).toISOString(),kind:document.getElementById("obs-kind").value,source:document.getElementById("obs-source").value.trim(),note:document.getElementById("obs-note").value.trim()});
-      saveJSON("etf_v5_observations",chartObservations); document.getElementById("obs-price").value="";document.getElementById("obs-note").value="";renderChartbook();
+    ["scenario-return","scenario-years"].forEach(id => document.getElementById(id).addEventListener("input", () => { const e = etfs.find(x => x.id === document.getElementById("chart-etf-select").value) || etfs[0]; renderScenario(e); }));
+    document.getElementById("btn-add-observation").addEventListener("click", () => {
+      const etfId = document.getElementById("chart-etf-select").value;
+      const price = Number(document.getElementById("obs-price").value);
+      const at = document.getElementById("obs-date").value;
+      if (!Number.isFinite(price) || price <= 0 || !at) { alert("Bitte Datum und einen gültigen Kurs über 0 eingeben."); return; }
+      chartObservations.push({ id: "obs-" + Date.now(), etfId, price, at: new Date(at).toISOString(), kind: document.getElementById("obs-kind").value, source: document.getElementById("obs-source").value.trim(), note: document.getElementById("obs-note").value.trim() });
+      saveJSON("etf_v5_observations", chartObservations);
+      document.getElementById("obs-price").value = "";
+      document.getElementById("obs-note").value = "";
+      renderChartbook();
     });
-    document.getElementById("observation-list").addEventListener("click",ev=>{const b=ev.target.closest("[data-del-observation]");if(!b)return;chartObservations=chartObservations.filter(x=>x.id!==b.dataset.delObservation);saveJSON("etf_v5_observations",chartObservations);renderChartbook();});
+    document.getElementById("observation-list").addEventListener("click", ev => {
+      const b = ev.target.closest("[data-del-observation]");
+      if (!b) return;
+      chartObservations = chartObservations.filter(x => x.id !== b.dataset.delObservation);
+      saveJSON("etf_v5_observations", chartObservations);
+      renderChartbook();
+    });
     document.getElementById("btn-back-scanner").addEventListener("click", () => { activeDetailId = null; switchTab("scanner"); });
     document.getElementById("btn-open-hero-etf").addEventListener("click", ev => openDetail(ev.currentTarget.dataset.heroId || "vwce"));
     document.getElementById("btn-log-hero").addEventListener("click", ev => addToLogbook(ev.currentTarget.dataset.logId || "vwce"));
@@ -1071,30 +1154,56 @@
     document.getElementById("btn-reset-depot").addEventListener("click", () => { depotPositions = DEFAULT_DEPOT.map(x => ({ ...x })); saveJSON("etf_v4_depot", depotPositions); renderDepot(); });
     document.getElementById("btn-clear-logbook").addEventListener("click", () => { signalLogbook = []; saveJSON("etf_v4_logbook", signalLogbook); renderLogbook(); updateHeroStatsOnly(); });
     document.getElementById("logbook-list").addEventListener("click", ev => {
-      const b = ev.target.closest("[data-close-signal]"); if (!b) return;
-      const item = signalLogbook.find(x => x.id === b.dataset.closeSignal); if (!item || item.status === "closed") return;
-      const e = etfs.find(x => x.id === item.etfId); if (!e) return;
-      item.exitPrice = e.price; item.status = "closed"; item.closedAt = new Date().toISOString();
-      saveJSON("etf_v4_logbook", signalLogbook); renderLogbook(); updateHeroStatsOnly();
+      const b = ev.target.closest("[data-close-signal]");
+      if (!b) return;
+      const item = signalLogbook.find(x => x.id === b.dataset.closeSignal);
+      if (!item || item.status === "closed") return;
+      const e = etfs.find(x => x.id === item.etfId);
+      if (!e) return;
+      item.exitPrice = e.price;
+      item.status = "closed";
+      item.closedAt = new Date().toISOString();
+      saveJSON("etf_v4_logbook", signalLogbook);
+      renderLogbook();
+      updateHeroStatsOnly();
     });
     document.getElementById("btn-export-data").addEventListener("click", () => {
       const payload = { version: 7, exportedAt: new Date().toISOString(), depotPositions, signalLogbook, chartObservations, marketHistory, priceAlerts: userPriceAlerts };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"}); const url = URL.createObjectURL(blob);
-      const a = document.createElement("a"); a.href = url; a.download = "etf-genius-backup.json"; a.click(); URL.revokeObjectURL(url);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "etf-genius-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
     });
     document.getElementById("btn-import-data").addEventListener("click", () => document.getElementById("import-data-file").click());
     document.getElementById("import-data-file").addEventListener("change", async ev => {
-      const file = ev.target.files && ev.target.files[0]; if (!file) return;
-      try { const data = JSON.parse(await file.text());
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
         if (!data || !Array.isArray(data.depotPositions) || !Array.isArray(data.signalLogbook)) throw new Error("Ungültiges Backupformat");
         depotPositions = data.depotPositions.filter(x => etfs.some(e => e.id === x.etfId));
         signalLogbook = data.signalLogbook.filter(x => etfs.some(e => e.id === x.etfId) && Number(x.entryPrice) > 0);
         chartObservations = Array.isArray(data.chartObservations) ? data.chartObservations.filter(x=>etfs.some(e=>e.id===x.etfId)&&Number(x.price)>0&&x.at) : chartObservations;
         marketHistory = data.marketHistory && typeof data.marketHistory === "object" ? data.marketHistory : marketHistory;
         userPriceAlerts = Array.isArray(data.priceAlerts) ? data.priceAlerts : userPriceAlerts;
-        saveJSON("genius_price_alerts",userPriceAlerts); renderPriceAlerts(); saveMarketHistory(); saveJSON("etf_v5_observations", chartObservations);
-        saveJSON("etf_v4_depot", depotPositions); saveJSON("etf_v4_logbook", signalLogbook); renderDepot(); renderLogbook(); updateHeroStatsOnly(); alert("Backup importiert.");
-      } catch(err) { alert("Import fehlgeschlagen: " + err.message); } finally { ev.target.value = ""; }
+        saveJSON("genius_price_alerts", userPriceAlerts);
+        renderPriceAlerts();
+        saveMarketHistory();
+        saveJSON("etf_v5_observations", chartObservations);
+        saveJSON("etf_v4_depot", depotPositions);
+        saveJSON("etf_v4_logbook", signalLogbook);
+        renderDepot();
+        renderLogbook();
+        updateHeroStatsOnly();
+        alert("Backup importiert.");
+      } catch(err) {
+        alert("Import fehlgeschlagen: " + err.message);
+      } finally {
+        ev.target.value = "";
+      }
     });
     ["projection-rate","projection-inflation","projection-fees"].forEach(id => document.getElementById(id).addEventListener("input", renderDepot));
     document.getElementById("btn-mode-toggle").addEventListener("click", ev => { sparplanMode = !sparplanMode; ev.currentTarget.textContent = sparplanMode ? "🌱 Sparplan-Modus" : "⚡ Impuls-Modus"; runEngine(); });
@@ -1104,6 +1213,7 @@
     let deferredInstallPrompt = null;
     let userPriceAlerts = loadJSON("genius_price_alerts", []);
     let marketRefreshTimer = null;
+
     function registerPWA() {
       const autoRefresh = document.getElementById("market-auto-refresh");
       if (autoRefresh) {
@@ -1113,7 +1223,7 @@
         });
         if (marketRefreshTimer) clearInterval(marketRefreshTimer);
         marketRefreshTimer = setInterval(() => {
-          const selId = document.getElementById("chart-etf-select").value || etfs[0].id;
+          const selId = document.getElementById("chart-etf-select")?.value || etfs[0].id;
           if (autoRefresh.checked && document.visibilityState === "visible" && marketSettings.apiKey && marketSettings[selId]?.symbol) {
             fetchMarketData();
           }
@@ -1125,13 +1235,13 @@
       window.addEventListener("beforeinstallprompt", ev => {
         ev.preventDefault();
         deferredInstallPrompt = ev;
-        document.getElementById("btn-install-app").classList.remove("hidden");
+        document.getElementById("btn-install-app")?.classList.remove("hidden");
       });
       window.addEventListener("appinstalled", () => {
-        document.getElementById("btn-install-app").classList.add("hidden");
+        document.getElementById("btn-install-app")?.classList.add("hidden");
         deferredInstallPrompt = null;
       });
-      document.getElementById("btn-install-app").addEventListener("click", async () => {
+      document.getElementById("btn-install-app")?.addEventListener("click", async () => {
         if (!deferredInstallPrompt) {
           alert("In Chrome: Menü ⋮ > App installieren oder Zum Startbildschirm hinzufügen.");
           return;
@@ -1139,63 +1249,100 @@
         deferredInstallPrompt.prompt();
         await deferredInstallPrompt.userChoice;
         deferredInstallPrompt = null;
-        document.getElementById("btn-install-app").classList.add("hidden");
+        document.getElementById("btn-install-app")?.classList.add("hidden");
       });
     }
+
     function renderPriceAlerts() {
-      const box=document.getElementById("alerts-list"); if(!box) return;
-      box.innerHTML=userPriceAlerts.length ? userPriceAlerts.map(a=>{const e=etfs.find(x=>x.id===a.etfId);return `<div class="flex items-center justify-between gap-2 rounded-lg bg-slate-950 border border-slate-800 p-2"><span>${e?e.name:a.etfId} · ${a.direction==="above"?"über":"unter"} ${Number(a.price).toFixed(2)} ${a.currency||"EUR"} · ${a.active?"aktiv":"ausgelöst"}</span><button type="button" data-delete-alert="${a.id}" class="text-rose-300 px-2">Entfernen</button></div>`;}).join("") : '<p class="text-slate-500">Noch keine Kursalarme angelegt.</p>';
+      const box = document.getElementById("alerts-list");
+      if (!box) return;
+      box.innerHTML = userPriceAlerts.length ? userPriceAlerts.map(a => {
+        const e = etfs.find(x => x.id === a.etfId);
+        return `<div class="flex items-center justify-between gap-2 rounded-lg bg-slate-950 border border-slate-800 p-2"><span>${e ? e.name : a.etfId} · ${a.direction === "above" ? "über" : "unter"} ${Number(a.price).toFixed(2)} ${a.currency || "EUR"} · ${a.active ? "aktiv" : "ausgelöst"}</span><button type="button" data-delete-alert="${a.id}" class="text-rose-300 px-2">Entfernen</button></div>`;
+      }).join("") : '<p class="text-slate-500">Noch keine Kursalarme angelegt.</p>';
     }
+
     async function addPriceAlert() {
-      const id=document.getElementById("chart-etf-select").value || etfs[0].id;
-      const price=Number(document.getElementById("alert-price").value);
-      if(!(price>0)) { alert("Bitte einen gültigen Zielkurs eingeben."); return; }
-      if(!window.isSecureContext || !("Notification" in window)) { alert("Benachrichtigungen benötigen eine sichere HTTPS-Verbindung und einen unterstützten Browser."); return; }
-      const permission=await Notification.requestPermission();
-      if(permission!=="granted") { alert("Benachrichtigungen wurden nicht freigegeben. Du kannst den Alarm trotzdem später erneut einrichten."); return; }
-      userPriceAlerts.push({id:"alert-"+Date.now(),etfId:id,price,direction:document.getElementById("alert-direction").value,currency:(etfs.find(x=>x.id===id)||{}).currency||"EUR",active:true,createdAt:new Date().toISOString()});
-      saveJSON("genius_price_alerts",userPriceAlerts); document.getElementById("alert-price").value=""; renderPriceAlerts();
-      new Notification("GENIUS: Kursalarm gespeichert",{body:"Der Alarm wird beim nächsten Kursdatenabruf geprüft."});
+      const id = document.getElementById("chart-etf-select").value || etfs[0].id;
+      const price = Number(document.getElementById("alert-price").value);
+      if (!(price > 0)) { alert("Bitte einen gültigen Zielkurs eingeben."); return; }
+      if (!window.isSecureContext || !("Notification" in window)) { alert("Benachrichtigungen benötigen eine sichere HTTPS-Verbindung und einen unterstützten Browser."); return; }
+      const permission = await Notification.requestPermission();
+      if (permission !== "granted") { alert("Benachrichtigungen wurden nicht freigegeben. Du kannst den Alarm trotzdem später erneut einrichten."); return; }
+      userPriceAlerts.push({ id: "alert-" + Date.now(), etfId: id, price, direction: document.getElementById("alert-direction").value, currency: (etfs.find(x => x.id === id) || {}).currency || "EUR", active: true, createdAt: new Date().toISOString() });
+      saveJSON("genius_price_alerts", userPriceAlerts);
+      document.getElementById("alert-price").value = "";
+      renderPriceAlerts();
+      new Notification("GENIUS: Kursalarm gespeichert", { body: "Der Alarm wird beim nächsten Kursdatenabruf geprüft." });
     }
+
     function checkPriceAlerts(etfId, latestPrice) {
-      if(!Number.isFinite(latestPrice)) return;
-      userPriceAlerts.forEach(a=>{
-        if(a.etfId!==etfId || !a.active) return;
-        const hit=a.direction==="above" ? latestPrice>=a.price : latestPrice<=a.price;
-        if(hit) {
-          a.active=false; a.triggeredAt=new Date().toISOString(); a.triggeredPrice=latestPrice;
-          if("Notification" in window && Notification.permission==="granted") new Notification("GENIUS Kursalarm",{body:`${etfId.toUpperCase()}: ${latestPrice.toFixed(2)} ${a.currency} hat deinen Zielkurs ${a.price.toFixed(2)} erreicht.`});
+      if (!Number.isFinite(latestPrice)) return;
+      userPriceAlerts.forEach(a => {
+        if (a.etfId !== etfId || !a.active) return;
+        const hit = a.direction === "above" ? latestPrice >= a.price : latestPrice <= a.price;
+        if (hit) {
+          a.active = false;
+          a.triggeredAt = new Date().toISOString();
+          a.triggeredPrice = latestPrice;
+          if ("Notification" in window && Notification.permission === "granted") {
+            new Notification("GENIUS Kursalarm", { body: `${etfId.toUpperCase()}: ${latestPrice.toFixed(2)} ${a.currency} hat deinen Zielkurs ${a.price.toFixed(2)} erreicht.` });
+          }
         }
       });
-      saveJSON("genius_price_alerts",userPriceAlerts); renderPriceAlerts();
+      saveJSON("genius_price_alerts", userPriceAlerts);
+      renderPriceAlerts();
     }
+
     function populateTradePrep() {
-      const sel=document.getElementById("tr-prep-etf"); if(!sel) return;
-      sel.innerHTML=etfs.map(e=>`<option value="${e.id}">${e.name} (${e.isin})</option>`).join("");
+      const sel = document.getElementById("tr-prep-etf");
+      if (!sel) return;
+      sel.innerHTML = etfs.map(e => `<option value="${e.id}">${e.name} (${e.isin})</option>`).join("");
       renderTradePrep();
     }
+
     function renderTradePrep() {
-      const sel=document.getElementById("tr-prep-etf"); if(!sel) return;
-      const e=etfs.find(x=>x.id===sel.value)||etfs[0]; const budget=Number(document.getElementById("tr-prep-budget").value)||0; const limit=Number(document.getElementById("tr-prep-limit").value)||null;
-      const px=limit||Number(e.price); const units=px>0?budget/px:0; const currency=e.currency||"EUR";
-      document.getElementById("tr-prep-summary").innerHTML=`<div class="font-bold text-white">${e.name}</div><div class="mt-1">ISIN: <strong>${e.isin}</strong> · WKN: ${e.wkn}</div><div>Referenzkurs: <strong>${Number(e.price).toFixed(2)} ${currency}</strong> · Quelle: ${e.marketDataSource||"Demo-/Stammdatenwert"}</div><div>Budget: <strong>${budget.toFixed(2)} €</strong> · Rechnerische Stückzahl: <strong>${units.toFixed(4)}</strong></div><div>Limit: ${limit?limit.toFixed(2)+" €":"nicht gesetzt"}</div><p class="text-amber-300 mt-2">Prüfe Handelsplatz, Währung, Spread, Gebühren, Stückelung und Orderart in Trade Republic vor der Bestätigung.</p>`;
+      const sel = document.getElementById("tr-prep-etf");
+      if (!sel) return;
+      const e = etfs.find(x => x.id === sel.value) || etfs[0];
+      const budget = Number(document.getElementById("tr-prep-budget").value) || 0;
+      const limit = Number(document.getElementById("tr-prep-limit").value) || null;
+      const px = limit || Number(e.price);
+      const units = px > 0 ? budget / px : 0;
+      const currency = e.currency || "EUR";
+      document.getElementById("tr-prep-summary").innerHTML = `<div class="font-bold text-white">${e.name}</div><div class="mt-1">ISIN: <strong>${e.isin}</strong> · WKN: ${e.wkn}</div><div>Referenzkurs: <strong>${Number(e.price).toFixed(2)} ${currency}</strong> · Quelle: ${e.marketDataSource || "Demo-/Stammdatenwert"}</div><div>Budget: <strong>${budget.toFixed(2)} €</strong> · Rechnerische Stückzahl: <strong>${units.toFixed(4)}</strong></div><div>Limit: ${limit ? limit.toFixed(2) + " €" : "nicht gesetzt"}</div><p class="text-amber-300 mt-2">Prüfe Handelsplatz, Währung, Spread, Gebühren, Stückelung und Orderart in Trade Republic vor der Bestätigung.</p>`;
     }
+
     function copyTradePrep() {
-      const sel=document.getElementById("tr-prep-etf"); const e=etfs.find(x=>x.id===sel.value)||etfs[0]; const budget=Number(document.getElementById("tr-prep-budget").value)||0; const limit=Number(document.getElementById("tr-prep-limit").value)||0; const px=limit||e.price;
-      const t=`GENIUS Kaufvorbereitung\nETF: ${e.name}\nISIN: ${e.isin}\nWKN: ${e.wkn}\nReferenzkurs: ${e.price} ${e.currency||"EUR"}\nBudget: ${budget} EUR\nLimitkurs: ${limit||"nicht gesetzt"}\nRechnerische Stückzahl: ${(budget/px).toFixed(4)}\nHinweis: Keine Order ausgelöst. Daten und Konditionen vor Kauf in Trade Republic prüfen.`;
-      if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(()=>alert("Kaufvorbereitung kopiert."),()=>alert(t)); else alert(t);
+      const sel = document.getElementById("tr-prep-etf");
+      const e = etfs.find(x => x.id === sel.value) || etfs[0];
+      const budget = Number(document.getElementById("tr-prep-budget").value) || 0;
+      const limit = Number(document.getElementById("tr-prep-limit").value) || 0;
+      const px = limit || e.price;
+      const t = `GENIUS Kaufvorbereitung\nETF: ${e.name}\nISIN: ${e.isin}\nWKN: ${e.wkn}\nReferenzkurs: ${e.price} ${e.currency || "EUR"}\nBudget: ${budget} EUR\nLimitkurs: ${limit || "nicht gesetzt"}\nRechnerische Stückzahl: ${(budget / px).toFixed(4)}\nHinweis: Keine Order ausgelöst. Daten und Konditionen vor Kauf in Trade Republic prüfen.`;
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(() => alert("Kaufvorbereitung kopiert."), () => alert(t));
+      else alert(t);
     }
-    document.getElementById("btn-add-alert").addEventListener("click",addPriceAlert);
-    document.getElementById("alerts-list").addEventListener("click",ev=>{const b=ev.target.closest("[data-delete-alert]");if(!b)return;userPriceAlerts=userPriceAlerts.filter(a=>a.id!==b.dataset.deleteAlert);saveJSON("genius_price_alerts",userPriceAlerts);renderPriceAlerts();});
-    document.getElementById("btn-copy-order").addEventListener("click",copyTradePrep);
-    document.getElementById("btn-open-tr").addEventListener("click",()=>window.open("https://traderepublic.com/", "_blank", "noopener,noreferrer"));
-    ["tr-prep-etf","tr-prep-budget","tr-prep-limit"].forEach(id=>document.getElementById(id).addEventListener("input",renderTradePrep));
-    document.getElementById("tr-prep-etf").addEventListener("change",renderTradePrep);
+
+    document.getElementById("btn-add-alert").addEventListener("click", addPriceAlert);
+    document.getElementById("alerts-list").addEventListener("click", ev => {
+      const b = ev.target.closest("[data-delete-alert]");
+      if (!b) return;
+      userPriceAlerts = userPriceAlerts.filter(a => a.id !== b.dataset.deleteAlert);
+      saveJSON("genius_price_alerts", userPriceAlerts);
+      renderPriceAlerts();
+    });
+    document.getElementById("btn-copy-order").addEventListener("click", copyTradePrep);
+    document.getElementById("btn-open-tr").addEventListener("click", () => window.open("https://traderepublic.com/", "_blank", "noopener,noreferrer"));
+    ["tr-prep-etf","tr-prep-budget","tr-prep-limit"].forEach(id => document.getElementById(id).addEventListener("input", renderTradePrep));
+    document.getElementById("tr-prep-etf").addEventListener("change", renderTradePrep);
+
     registerPWA();
     populateDepotSelect();
     populateTradePrep();
     renderPriceAlerts();
-    document.getElementById("obs-date").value = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+    const obsDateEl = document.getElementById("obs-date");
+    if (obsDateEl) obsDateEl.value = new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16);
     populateChartEtfs();
     applyStoredMarketData();
     loadMarketSettingsForSelection();
@@ -1204,3 +1351,12 @@
   </script>
 </body>
 </html>
+```[cite: 8, 9, 10, 11]
+
+---
+
+### Nächster Schritt auf GitHub
+1. Öffne im Browser dein GitHub-Repository (`eftscanner`), klicke auf `index.html` → **Stift-Symbol (Edit)**, ersetze den gesamten Inhalt durch den Code oben und klicke auf **Commit changes**.
+2. Warte kurz, bis die Seite neu geladen ist (`Ctrl + Shift + R` in Opera GX), öffne den Tab **Diagramm** (`📈`), trage deinen Key und z. B. `NVDA` ein und klicke auf **Kurse jetzt laden**[cite: 11].
+
+Wenn danach immer noch `HTTP 404` kommt, kopiere mir kurz die exakte Zeile aus der Konsole oder die URL ohne API-Key, damit wir prüfen können, ob dein Twelve-Data-Tarif das Symbol/den Endpunkt freischaltet.
