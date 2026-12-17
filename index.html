@@ -129,7 +129,7 @@
       <div id="etf-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
     </section>
 
-    <!-- VIEW 2: SCHOCK- & REBOUND-ANALYSE (PR-SKANDAL / PANIK VS. FUNDAMENT) -->
+    <!-- VIEW 2: SCHOCK- & REBOUND-ANALYSE -->
     <section id="view-rebound" class="hidden space-y-4">
       <div class="glass rounded-2xl p-4 border border-amber-500/40 space-y-3">
         <div>
@@ -156,7 +156,6 @@
         </div>
       </div>
 
-      <!-- Interaktiver Eigener Schock-Check -->
       <div class="glass rounded-2xl p-4 border border-amber-500/35 space-y-3">
         <div><span class="text-[10px] uppercase tracking-wider font-bold text-amber-300">Android-Benachrichtigungen</span><h3 class="text-sm font-bold text-white">Kursalarme</h3><p class="text-[11px] text-slate-400">Alarme werden geprüft, sobald neue Kursdaten geladen werden. Solange die App geöffnet ist, kann sie zusätzlich regelmäßig prüfen. Hintergrund-Push bei geschlossener App benötigt einen separaten Push-Server.</p></div>
         <div class="grid grid-cols-2 gap-2">
@@ -166,6 +165,7 @@
         <button type="button" id="btn-add-alert" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">Benachrichtigungen erlauben & Alarm speichern</button>
         <div id="alerts-list" class="space-y-2 text-xs"></div>
       </div>
+
       <div class="glass rounded-2xl p-4 border border-cyan-500/35 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <h3 class="text-sm font-bold text-white">Eigene Schlagzeile prüfen (3-Fragen-Check)</h3>
@@ -251,12 +251,19 @@
         </label>
         <div class="grid grid-cols-2 gap-2">
           <label class="block text-xs text-slate-300">Symbol für ausgewählten ETF
-            <input id="td-symbol" type="text" placeholder="Symbol aus Twelve-Data-Suche" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+            <input id="td-symbol" type="text" placeholder="z. B. SPY oder VWCE:XETR" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
           </label>
           <label class="block text-xs text-slate-300">Handelswährung
-            <select id="td-currency" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"><option value="EUR">EUR</option></select>
+            <select id="td-currency" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white">
+              <option value="EUR">EUR</option>
+              <option value="USD">USD</option>
+            </select>
           </label>
         </div>
+        <label class="flex items-center gap-2 text-xs text-slate-300 cursor-pointer pt-1">
+          <input id="market-auto-refresh" type="checkbox" class="accent-emerald-500 w-4 h-4 rounded" />
+          <span>Kurse automatisch stündlich aktualisieren (nur solange die App geöffnet ist)</span>
+        </label>
         <div class="grid grid-cols-2 gap-2">
           <button type="button" id="btn-save-market-settings" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-cyan-300 font-bold text-xs">Einstellungen speichern</button>
           <button type="button" id="btn-fetch-market-data" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">Kurse jetzt laden</button>
@@ -277,7 +284,7 @@
           <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-slate-400 block">Dokumentiertes Tief</span><strong id="chart-record-low" class="text-rose-300 text-sm">—</strong></div>
         </div>
         <div class="bg-slate-950/80 rounded-xl border border-slate-800 p-2"><div class="h-64"><canvas id="historyChart"></canvas></div></div>
-        <div class="text-[10px] text-amber-300 bg-amber-950/30 border border-amber-500/25 rounded-lg p-2">Keine historischen Kurse automatisch vorhanden. Das Diagramm zeigt ausschließlich deine erfassten Beobachtungen. Die statischen ETF-Stammdaten sind Demo-/Referenzwerte.</div>
+        <div class="text-[10px] text-amber-300 bg-amber-950/30 border border-amber-500/25 rounded-lg p-2">Keine historischen Kurse automatisch vorhanden. Das Diagramm zeigt ausschließlich deine erfassten Beobachtungen oder geladenen Tageskerzen. Die statischen ETF-Stammdaten sind Demo-/Referenzwerte.</div>
       </div>
       <div class="glass rounded-2xl p-4 space-y-3">
         <h3 class="text-sm font-bold text-white">Kursstand oder Ereignis dokumentieren</h3>
@@ -302,7 +309,7 @@
       </div>
     </section>
 
-    <!-- VIEW 5: MEIN DEPOT & KLUMPENRISIKO-CHECK -->
+    <!-- VIEW 6: MEIN DEPOT & KLUMPENRISIKO-CHECK -->
     <section id="view-depot" class="hidden space-y-4">
       <div class="glass rounded-2xl p-4 border border-amber-500/35 space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -313,7 +320,7 @@
           <span id="overlap-status-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold">Gut gestreut</span>
         </div>
         <p class="text-[10px] text-amber-300">Grobe Modellschätzung aus hinterlegten Länder-/Sektor-Kategorien, keine echte Überschneidung auf Einzeltitelbasis. Tatsächliche Holdings können abweichen.</p>
-      <div id="overlap-content" class="space-y-2 text-xs text-slate-200"></div>
+        <div id="overlap-content" class="space-y-2 text-xs text-slate-200"></div>
       </div>
 
       <div class="glass rounded-2xl p-4 border border-emerald-500/30 space-y-3">
@@ -405,7 +412,6 @@
       { id: "c-us", horizon: "5–14 Tage (Wachstum)", eventTitle: "Stabile US-Wirtschaft & KI-Infrastruktur-Budgets stützen Großkonzerne", whyBoom: "Starker Cashflow und hohe Investitionen großer US-Konzerne begünstigen Erholungsphasen im S&P 500.", riskWarning: "Hohe Abhängigkeit von USA und US-Dollar (EUR/USD-Wechselkursrisiko)." }
     ];
 
-    // Rebound / PR-Schock Beispiele (Muster: Panik-Dip vs. echtes Problem)
     const REBOUND_CASES = [
       {
         id: "rb-1",
@@ -484,7 +490,6 @@
     let chartObservations = loadJSON("etf_v5_observations", []);
     let marketHistory = (() => { try { const x=JSON.parse(localStorage.getItem("etf_v6_market_history") || "{}"); return x && typeof x === "object" && !Array.isArray(x) ? x : {}; } catch(e) { return {}; } })();
     let marketSettings = (() => { try { return JSON.parse(localStorage.getItem("etf_v6_market_settings") || "{}"); } catch(e) { return {}; } })();
-    let tickCount = 0;
 
     function loadJSON(key, fallback) {
       try {
@@ -589,7 +594,6 @@
     }
 
     function calculateScore(e) {
-      // Heuristik aus den vorhandenen statischen Beispieldaten; keine Prognose.
       const trend = e.price >= e.sma200 ? 20 : 5;
       const cross = e.sma50 >= e.sma200 ? 15 : 5;
       const drawdown = Math.max(0, Math.min(15, Math.abs(Math.min(0, distFrom52w(e))) * 1.5));
@@ -605,11 +609,13 @@
 
     function runEngine() {
       etfs.forEach(e => {
-        e.lastTickPct = 0;
+        e.lastTickPct = e.marketDataSource ? e.lastTickPct : 0;
         e.boomScore = calculateScore(e);
         e.expectedJumpPct = null;
       });
-      document.getElementById("engine-badge").textContent = "DEMO-DATEN · KEIN LIVE-FEED";
+      if (!etfs.some(e => e.marketDataSource)) {
+        document.getElementById("engine-badge").textContent = "DEMO-DATEN · KEIN LIVE-FEED";
+      }
       updateHeroStatsOnly();
       const top = [...etfs].sort((a, b) => b.boomScore - a.boomScore)[0];
       const topCat = CATALYSTS[activeCatalystIdx] || getCat(top);
@@ -617,9 +623,9 @@
       const d52 = distFrom52w(top).toFixed(2).replace(".", ",");
       document.getElementById("mode-banner-pill").textContent = sparplanMode ? "🌱 Sparplan-Modus (Heuristik)" : "🔎 Demo-Scanner · Heuristik";
       document.getElementById("hero-headline").textContent = `${top.provider} ${top.name} (${top.wkn}) — Modellscore ${top.boomScore}/100`;
-      document.getElementById("hero-cause-effect").textContent = `Score aus Trend, Abstand zum 52W-Hoch, Kosten, Fondsgröße, Diversifikation und Risikopenalty. ${topCat.eventTitle}. Alle zugrunde liegenden Kennzahlen sind statische Beispielwerte; der Score ist nicht validiert.`;
+      document.getElementById("hero-cause-effect").textContent = `Score aus Trend, Abstand zum 52W-Hoch, Kosten, Fondsgröße, Diversifikation und Risikopenalty. ${topCat.eventTitle}. Alle zugrunde liegenden Kennzahlen sind statische Beispielwerte (außer du hast echte Kurse geladen); der Score ist nicht validiert.`;
       document.getElementById("hero-risk-box").innerHTML = `<strong class="text-amber-300">Risiko &amp; Datenhinweis:</strong> ${topCat.riskWarning} Keine Echtzeitdaten; bitte Datenquelle und Aktualität extern prüfen.`;
-      document.getElementById("hero-tags").innerHTML = `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold">${top.price.toFixed(2).replace(".", ",")} € · Demo</span><span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-bold">52W-Hoch: ${d52} % · statisch</span><span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold">Trend: ${tr.text}</span>`;
+      document.getElementById("hero-tags").innerHTML = `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold">${top.price.toFixed(2).replace(".", ",")} ${top.currency || "€"} · ${top.marketDataSource || "Demo"}</span><span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-bold">52W-Hoch: ${d52} %</span><span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold">Trend: ${tr.text}</span>`;
       document.getElementById("btn-open-hero-etf").dataset.heroId = top.id;
       document.getElementById("btn-log-hero").dataset.logId = top.id;
       if (currentView === "scanner") renderScanner();
@@ -651,6 +657,8 @@
         const d52 = distFrom52w(e).toFixed(2).replace(".", ",");
         const tr = trendLabel(e);
         const tickCol = e.lastTickPct >= 0 ? "text-emerald-400" : "text-rose-400";
+        const cur = e.currency || "€";
+        const subText = e.marketDataSource ? `${e.lastTickPct >= 0 ? "+" : ""}${e.lastTickPct.toFixed(2).replace(".", ",")}% (Twelve Data)` : "Demo-Daten";
         return `
           <div role="button" tabindex="0" data-etf-id="${e.id}" class="etf-card clickable glass rounded-2xl p-4 hover:border-emerald-500/50 transition space-y-2.5">
             <div class="flex items-start justify-between gap-2">
@@ -663,8 +671,8 @@
                 <h3 class="text-sm font-bold text-white mt-0.5">${e.name}</h3>
               </div>
               <div class="text-right shrink-0">
-                <div class="text-sm font-black text-white">${e.price.toFixed(2).replace(".", ",")} €</div>
-                <div class="text-[10px] font-bold ${tickCol}">Demo-Daten</div>
+                <div class="text-sm font-black text-white">${e.price.toFixed(2).replace(".", ",")} ${cur}</div>
+                <div class="text-[10px] font-bold ${tickCol}">${subText}</div>
               </div>
             </div>
             <div class="grid grid-cols-3 gap-1.5 text-[10px] bg-slate-950/80 p-2 rounded-xl border border-slate-800/80">
@@ -688,6 +696,7 @@
       const cat = getCat(e);
       const tr = trendLabel(e);
       const d52 = distFrom52w(e).toFixed(2).replace(".", ",");
+      const cur = e.currency || "€";
 
       currentView = "detail";
       ["scanner", "rebound", "logbook", "chartbook", "depot"].forEach(v => document.getElementById("view-" + v).classList.add("hidden"));
@@ -701,17 +710,19 @@
               <h2 class="text-lg font-extrabold text-white mt-0.5">${e.name}</h2>
             </div>
             <div class="text-right">
-              <div class="text-xl font-black text-white">${e.price.toFixed(2).replace(".", ",")} €</div>
+              <div class="text-xl font-black text-white">${e.price.toFixed(2).replace(".", ",")} ${cur}</div>
               <div class="text-[11px] font-bold ${tr.cls}">${tr.text}</div>
             </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
-            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">52W-Hoch</span><strong>${e.high52w.toFixed(2).replace(".", ",")} € (${d52}%)</strong></div>
-            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">SMA 50 / SMA 200</span><strong>${e.sma50.toFixed(0)} / ${e.sma200.toFixed(0)} €</strong></div>
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">52W-Hoch</span><strong>${e.high52w.toFixed(2).replace(".", ",")} ${cur} (${d52}%)</strong></div>
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">SMA 50 / SMA 200</span><strong>${e.sma50.toFixed(0)} / ${e.sma200.toFixed(0)} ${cur}</strong></div>
             <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">TER / Spread</span><strong>${e.ter} / ${e.spread}</strong></div>
             <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">Fondsvolumen</span><strong>${e.fundSize}</strong></div>
           </div>
-          <p class="text-[10px] text-amber-300">Diagramm: synthetische Demo-Reihe, keine historischen Börsenkurse.</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]">${Object.entries(e.scoreParts || {}).map(([k,v]) => `<div class="bg-slate-950 border border-slate-800 rounded-lg p-2"><span class="text-slate-400 block">${({trend:"Trend",cross:"SMA-Lage",drawdown:"Rücksetzer",cost:"Kosten",liquidity:"Fondsgröße",diversification:"Core-Faktor",risk:"Risikoabzug"})[k] || k}</span><strong>${v} Punkte</strong></div>`).join("")}</div><div class="h-44 w-full"><canvas id="detailChart"></canvas></div>
+          <p class="text-[10px] text-amber-300">${e.marketDataSource ? "Diagramm: letzte 20 geladene Tages-Schlusskurse (Twelve Data)." : "Diagramm: synthetische Demo-Reihe, keine historischen Börsenkurse."}</p>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]">${Object.entries(e.scoreParts || {}).map(([k,v]) => `<div class="bg-slate-950 border border-slate-800 rounded-lg p-2"><span class="text-slate-400 block">${({trend:"Trend",cross:"SMA-Lage",drawdown:"Rücksetzer",cost:"Kosten",liquidity:"Fondsgröße",diversification:"Core-Faktor",risk:"Risikoabzug"})[k] || k}</span><strong>${v} Punkte</strong></div>`).join("")}</div>
+          <div class="h-44 w-full"><canvas id="detailChart"></canvas></div>
           <div class="p-3.5 rounded-xl bg-amber-950/35 border border-amber-500/30 text-xs text-amber-100">
             <strong class="text-amber-300">Risiko &amp; Gegenargumente:</strong> ${cat.riskWarning}
           </div>
@@ -721,7 +732,7 @@
             <label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" class="accent-emerald-500 w-4 h-4" /> Klumpenrisiko im Depot geprüft?</label>
             <label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" class="accent-emerald-500 w-4 h-4" /> Notreserve vorhanden?</label>
             <button type="button" data-log-detail="${e.id}" class="btn-log-detail w-full mt-2 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs">
-              Signal im Logbuch speichern (${e.price.toFixed(2).replace(".", ",")} €)
+              Signal im Logbuch speichern (${e.price.toFixed(2).replace(".", ",")} ${cur})
             </button>
           </div>
         </div>
@@ -731,10 +742,10 @@
       detailChart = new Chart(document.getElementById("detailChart").getContext("2d"), {
         type: "line",
         data: {
-          labels: e.series.map((_, i) => "Demo " + (i + 1)),
+          labels: e.series.map((_, i) => (e.marketDataSource ? "Tag " : "Demo ") + (i + 1)),
           datasets: [
-            { label: "Kurs (€)", data: e.series, borderColor: "#10b981", tension: 0.3, pointRadius: 1.5 },
-            { label: "SMA 200 · statischer Referenzwert (€)", data: e.series.map(() => e.sma200), borderColor: "#38bdf8", borderDash: [4, 4], pointRadius: 0 }
+            { label: `Kurs (${cur})`, data: e.series, borderColor: "#10b981", tension: 0.3, pointRadius: 1.5 },
+            { label: `SMA 200 (${cur})`, data: e.series.map(() => e.sma200), borderColor: "#38bdf8", borderDash: [4, 4], pointRadius: 0 }
           ]
         },
         options: {
@@ -771,8 +782,8 @@
               <div class="text-[11px] text-slate-400">${item.date} • ${item.signal} • Einstieg: ${Number(item.entryPrice).toFixed(2).replace(".", ",")} € • ${item.status === "closed" ? "geschlossen" : "offen"}</div>
             </div>
             <div class="text-right shrink-0">
-              <div class="font-black text-white">${item.status === "closed" ? Number(item.exitPrice).toFixed(2).replace(".", ",") + " €" : "Offen · Demo-Referenz " + e.price.toFixed(2).replace(".", ",") + " €"}</div>
-              <div class="font-extrabold ${diffPct === null ? 'text-slate-400' : diffPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${diffPct === null ? "Nicht gewertet" : (diffPct >= 0 ? "+" : "") + diffPct.toFixed(2).replace(".", ",") + " %"}</div>${item.status !== "closed" ? `<button type="button" data-close-signal="${item.id}" class="btn-close-signal mt-1 text-[10px] text-cyan-300 underline">Zum Demo-Referenzkurs schließen</button>` : ""}
+              <div class="font-black text-white">${item.status === "closed" ? Number(item.exitPrice).toFixed(2).replace(".", ",") + " €" : "Offen · Referenz " + e.price.toFixed(2).replace(".", ",") + " €"}</div>
+              <div class="font-extrabold ${diffPct === null ? 'text-slate-400' : diffPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${diffPct === null ? "Nicht gewertet" : (diffPct >= 0 ? "+" : "") + diffPct.toFixed(2).replace(".", ",") + " %"}</div>${item.status !== "closed" ? `<button type="button" data-close-signal="${item.id}" class="btn-close-signal mt-1 text-[10px] text-cyan-300 underline">Zum Referenzkurs schließen</button>` : ""}
             </div>
           </div>
         `;
@@ -890,13 +901,16 @@
       setMarketStatus(`Verbinde mit Twelve Data für ${cfg.symbol} …`);
       try {
         const url=new URL("https://api.twelvedata.com/time_series");
-        url.searchParams.set("symbol",cfg.symbol); url.searchParams.set("interval","1day"); url.searchParams.set("outputsize","500"); url.searchParams.set("apikey",key); url.searchParams.set("format","JSON");
+        url.searchParams.set("symbol",cfg.symbol);
+        url.searchParams.set("interval","1day");
+        url.searchParams.set("outputsize","500");
+        url.searchParams.set("apikey",key);
         const response=await fetch(url.toString(), {headers:{"Accept":"application/json"}});
         if(!response.ok) throw new Error(`HTTP ${response.status}`);
         const json=await response.json();
         if(json.status==="error" || json.code || !Array.isArray(json.values)) throw new Error(json.message || json.msg || "Keine Kursdaten erhalten. Symbol/API-Key/Tarif prüfen.");
         const metaCurrency=(json.meta && json.meta.currency) ? String(json.meta.currency).toUpperCase() : cfg.currency;
-        if(metaCurrency!==cfg.currency) throw new Error(`Währungsabweichung: Anbieter meldet ${metaCurrency}, ausgewählt ist ${cfg.currency}. Bitte passende Börsennotierung wählen.`);
+        if(metaCurrency!==cfg.currency) throw new Error(`Währungsabweichung: Anbieter meldet ${metaCurrency}, ausgewählt ist ${cfg.currency}. Bitte Handelswährung auf ${metaCurrency} stellen oder eine passende Börsennotierung wählen.`);
         const rows=json.values.map(v=>({datetime:v.datetime,open:Number(v.open),high:Number(v.high),low:Number(v.low),close:Number(v.close),volume:Number(v.volume)||0,source:"Twelve Data",currency:metaCurrency})).filter(v=>v.datetime && Number.isFinite(v.close) && v.close>0).reverse();
         if(rows.length<2) throw new Error("Zu wenige gültige Tagesdaten erhalten.");
         marketHistory[id]=rows; saveMarketHistory();
@@ -966,8 +980,9 @@
 
     function renderScenario(e) {
       const hist=marketHistory[e.id]||[]; const base = hist.length ? Number(hist[hist.length-1].close) : Number(e.price), rate = Number(document.getElementById("scenario-return").value), years = Math.max(1,Math.min(30,Number(document.getElementById("scenario-years").value)||5));
+      const cur = e.currency || "€";
       const values = [{name:"Negativ · −5 % p.a.",r:-5,cls:"text-rose-300"},{name:`Annahme · ${rate}% p.a.`,r:rate,cls:"text-cyan-300"},{name:"Positiv · +8 % p.a.",r:8,cls:"text-emerald-300"}];
-      document.getElementById("scenario-results").innerHTML = values.map(v=>`<div class="bg-slate-950 border border-slate-800 rounded-lg p-2"><span class="${v.cls} block font-bold">${v.name}</span><strong class="text-white block mt-1">${(base*Math.pow(1+v.r/100,years)).toFixed(2).replace(".",",")} €</strong><span class="text-slate-500">in ${years} J.</span></div>`).join("");
+      document.getElementById("scenario-results").innerHTML = values.map(v=>`<div class="bg-slate-950 border border-slate-800 rounded-lg p-2"><span class="${v.cls} block font-bold">${v.name}</span><strong class="text-white block mt-1">${(base*Math.pow(1+v.r/100,years)).toFixed(2).replace(".",",")} ${cur}</strong><span class="text-slate-500">in ${years} J.</span></div>`).join("");
     }
 
     function switchTab(tab) {
@@ -1073,7 +1088,11 @@
       try { const data = JSON.parse(await file.text());
         if (!data || !Array.isArray(data.depotPositions) || !Array.isArray(data.signalLogbook)) throw new Error("Ungültiges Backupformat");
         depotPositions = data.depotPositions.filter(x => etfs.some(e => e.id === x.etfId));
-        signalLogbook = data.signalLogbook.filter(x => etfs.some(e => e.id === x.etfId) && Number(x.entryPrice) > 0); chartObservations = Array.isArray(data.chartObservations) ? data.chartObservations.filter(x=>etfs.some(e=>e.id===x.etfId)&&Number(x.price)>0&&x.at) : chartObservations; marketHistory = data.marketHistory && typeof data.marketHistory === "object" ? data.marketHistory : marketHistory; userPriceAlerts = Array.isArray(data.priceAlerts) ? data.priceAlerts : userPriceAlerts; saveJSON("genius_price_alerts",userPriceAlerts); renderPriceAlerts(); saveMarketHistory(); saveJSON("etf_v5_observations", chartObservations);
+        signalLogbook = data.signalLogbook.filter(x => etfs.some(e => e.id === x.etfId) && Number(x.entryPrice) > 0);
+        chartObservations = Array.isArray(data.chartObservations) ? data.chartObservations.filter(x=>etfs.some(e=>e.id===x.etfId)&&Number(x.price)>0&&x.at) : chartObservations;
+        marketHistory = data.marketHistory && typeof data.marketHistory === "object" ? data.marketHistory : marketHistory;
+        userPriceAlerts = Array.isArray(data.priceAlerts) ? data.priceAlerts : userPriceAlerts;
+        saveJSON("genius_price_alerts",userPriceAlerts); renderPriceAlerts(); saveMarketHistory(); saveJSON("etf_v5_observations", chartObservations);
         saveJSON("etf_v4_depot", depotPositions); saveJSON("etf_v4_logbook", signalLogbook); renderDepot(); renderLogbook(); updateHeroStatsOnly(); alert("Backup importiert.");
       } catch(err) { alert("Import fehlgeschlagen: " + err.message); } finally { ev.target.value = ""; }
     });
@@ -1081,25 +1100,45 @@
     document.getElementById("btn-mode-toggle").addEventListener("click", ev => { sparplanMode = !sparplanMode; ev.currentTarget.textContent = sparplanMode ? "🌱 Sparplan-Modus" : "⚡ Impuls-Modus"; runEngine(); });
     document.getElementById("btn-trigger-catalyst").addEventListener("click", () => { activeCatalystIdx = (activeCatalystIdx + 1) % CATALYSTS.length; runEngine(); });
 
-
     // Android/PWA: Installationsdialog, lokale Kursalarme und Order-Vorbereitung.
     let deferredInstallPrompt = null;
     let userPriceAlerts = loadJSON("genius_price_alerts", []);
     let marketRefreshTimer = null;
     function registerPWA() {
-      const autoRefresh=document.getElementById("market-auto-refresh");
-      autoRefresh.checked=localStorage.getItem("genius_market_auto_refresh")==="1";
-      autoRefresh.addEventListener("change",()=>{localStorage.setItem("genius_market_auto_refresh",autoRefresh.checked?"1":"0");});
-      if(marketRefreshTimer) clearInterval(marketRefreshTimer);
-      marketRefreshTimer=setInterval(()=>{if(autoRefresh.checked && document.visibilityState==="visible" && marketSettings.apiKey && marketSettings[document.getElementById("chart-etf-select").value||etfs[0].id]?.symbol) fetchMarketData();},60*60*1000);
+      const autoRefresh = document.getElementById("market-auto-refresh");
+      if (autoRefresh) {
+        autoRefresh.checked = localStorage.getItem("genius_market_auto_refresh") === "1";
+        autoRefresh.addEventListener("change", () => {
+          localStorage.setItem("genius_market_auto_refresh", autoRefresh.checked ? "1" : "0");
+        });
+        if (marketRefreshTimer) clearInterval(marketRefreshTimer);
+        marketRefreshTimer = setInterval(() => {
+          const selId = document.getElementById("chart-etf-select").value || etfs[0].id;
+          if (autoRefresh.checked && document.visibilityState === "visible" && marketSettings.apiKey && marketSettings[selId]?.symbol) {
+            fetchMarketData();
+          }
+        }, 60 * 60 * 1000);
+      }
       if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
         navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("Service Worker:", err));
       }
-      window.addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); deferredInstallPrompt = ev; document.getElementById("btn-install-app").classList.remove("hidden"); });
-      window.addEventListener("appinstalled", () => { document.getElementById("btn-install-app").classList.add("hidden"); deferredInstallPrompt = null; });
+      window.addEventListener("beforeinstallprompt", ev => {
+        ev.preventDefault();
+        deferredInstallPrompt = ev;
+        document.getElementById("btn-install-app").classList.remove("hidden");
+      });
+      window.addEventListener("appinstalled", () => {
+        document.getElementById("btn-install-app").classList.add("hidden");
+        deferredInstallPrompt = null;
+      });
       document.getElementById("btn-install-app").addEventListener("click", async () => {
-        if (!deferredInstallPrompt) { alert("In Chrome: Menü ⋮ > App installieren oder Zum Startbildschirm hinzufügen."); return; }
-        deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null;
+        if (!deferredInstallPrompt) {
+          alert("In Chrome: Menü ⋮ > App installieren oder Zum Startbildschirm hinzufügen.");
+          return;
+        }
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
         document.getElementById("btn-install-app").classList.add("hidden");
       });
     }
@@ -1162,7 +1201,6 @@
     loadMarketSettingsForSelection();
     updateCustomReboundCheck();
     runEngine();
-    // Kein künstlicher Kursticker: Werte bleiben statisch, bis echte Daten manuell importiert/ergänzt werden.
   </script>
 </body>
 </html>
