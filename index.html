@@ -1,0 +1,1168 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#060913" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="ETF Genius" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <title>ETF-Scanner GENIUS // Android-App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+    body {
+      background-color: #060913;
+      color: #f1f5f9;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      padding-bottom: 94px;
+      overflow-x: hidden;
+    }
+    button, [role="button"], .clickable, input, select {
+      touch-action: manipulation;
+    }
+    button, [role="button"], .clickable {
+      cursor: pointer;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.9);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(51, 65, 85, 0.65);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-800 px-3.5 py-2.5">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-gradient-to-br from-emerald-400 via-teal-300 to-cyan-500 flex items-center justify-center text-slate-950 font-black text-xs shadow-lg shadow-emerald-500/20">
+          v6
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="text-sm font-extrabold tracking-tight text-white leading-none">ETF-SCANNER <span class="text-emerald-400">GENIUS</span></h1>
+            <span class="px-1.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-[10px] font-bold text-amber-300" id="engine-badge">DEMO-DATEN</span>
+          </div>
+          <p class="text-[10px] text-slate-400 mt-0.5 truncate">v6 • Echtkurs-Anbindung • Kursverlauf • Prognose • Datenklarheit • Risiko • Depot • Signal-Tracking</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="btn-install-app" class="hidden px-2.5 py-1.5 rounded-xl bg-emerald-500 text-slate-950 text-[11px] font-extrabold">App installieren</button>
+        <button type="button" id="btn-mode-toggle" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-bold text-cyan-300">
+          ⚡ Impuls-Modus
+        </button>
+        <span class="px-2.5 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-[10px] font-bold text-amber-300">STATISCH</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-3.5 pt-3.5 space-y-4">
+
+    <!-- HEADER BANNER -->
+    <section class="glass rounded-2xl p-4 border border-emerald-500/35 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span id="mode-banner-pill" class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 text-[10px] font-black uppercase tracking-wider">
+            🚀 Impuls-Radar aktiv
+          </span>
+          <span id="winrate-badge" class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-[11px] font-bold text-cyan-300">
+            Logbuch-Trefferquote: —
+          </span>
+        </div>
+        <button type="button" id="btn-trigger-catalyst" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-[11px] font-semibold text-amber-300">
+          ⚡ Nächstes Demo-Szenario
+        </button>
+      </div>
+
+      <div id="hero-body" class="space-y-2">
+        <h2 id="hero-headline" class="text-base sm:text-lg font-extrabold text-white leading-snug">Lädt Analyse...</h2>
+        <p id="hero-cause-effect" class="text-xs sm:text-sm text-slate-200 leading-relaxed bg-slate-950/80 p-3 rounded-xl border border-slate-800">...</p>
+        <p id="hero-risk-box" class="text-xs text-amber-200/95 leading-relaxed bg-amber-950/35 p-2.5 rounded-xl border border-amber-500/25">...</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div id="hero-tags" class="flex flex-wrap gap-1.5 text-[11px]"></div>
+        <div class="flex gap-2">
+          <button type="button" id="btn-log-hero" class="px-3 py-2 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 border border-cyan-500/40 text-cyan-300 font-bold text-xs">
+            + Ins Logbuch
+          </button>
+          <button type="button" id="btn-open-hero-etf" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
+            Detail &amp; Check →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 1: SCANNER -->
+    <section id="view-scanner" class="space-y-4">
+      <div class="glass rounded-2xl p-3.5 space-y-3">
+        <div class="rounded-xl border border-amber-500/30 bg-amber-950/30 p-3 text-[11px] leading-relaxed text-amber-100"><strong class="text-amber-300">Datenstatus: DEMO / manuell gepflegt.</strong> Kurse, 52W-Hoch, SMA, TER, Fondsvolumen und Exposures sind statische Beispielwerte – keine Echtzeitkurse und keine Anlageempfehlung. Datenstand je ETF bitte vor einer Entscheidung beim Anbieter prüfen.</div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="search-input" type="text" placeholder="Suche nach ETF, WKN, Trend, 52W-Hoch, Auslöser..."
+            class="flex-1 bg-slate-950/90 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500" />
+          <select id="filter-mode" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs font-semibold text-slate-200">
+            <option value="all">Alle ETFs</option>
+            <option value="rebound">⚡ Panik-Dip / Rebound</option>
+            <option value="core">🌍 Langfrist-Basis (Core)</option>
+            <option value="tactical">🚀 Taktisch / Impuls</option>
+            <option value="tr">📱 Trade Republic Auswahl</option>
+            <option value="above200">📈 Über 200-Tage-Linie</option>
+            <option value="discount">🔔 Min. 3 % unter 52W-Hoch</option>
+          </select>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 border-t border-slate-800/80 pt-2">
+          <span>Kennzahlen: <strong>52W-Hoch Abstand</strong> • <strong>SMA50 vs. SMA200</strong> • <strong>TER &amp; Fondsvolumen</strong></span>
+          <span id="scanner-count-label" class="font-bold text-emerald-400">10 ETFs</span>
+        </div>
+      </div>
+
+      <div id="etf-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- VIEW 2: SCHOCK- & REBOUND-ANALYSE (PR-SKANDAL / PANIK VS. FUNDAMENT) -->
+    <section id="view-rebound" class="hidden space-y-4">
+      <div class="glass rounded-2xl p-4 border border-amber-500/40 space-y-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-bold text-amber-400">Beispielszenarien · nicht live</span>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Panik-Dip vs. echtes Problem</h2>
+          <p class="text-xs text-slate-300 mt-1">
+            Trennt <strong>einmalige Schlagzeilen</strong> (Skandal, Gerücht, Medien-Panik bei intaktem Geschäft) von <strong>strukturellen Problemen</strong> (wegbrechende Gewinne, hohe Schulden).
+          </p>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 text-[11px]">
+          <div class="bg-slate-950/85 p-2.5 rounded-xl border border-slate-800">
+            <span class="text-emerald-400 font-bold block">1. Ursache</span>
+            <span class="text-slate-300">Einmaliger Schock?</span>
+          </div>
+          <div class="bg-slate-950/85 p-2.5 rounded-xl border border-slate-800">
+            <span class="text-cyan-400 font-bold block">2. Geschäft</span>
+            <span class="text-slate-300">Aufträge intakt?</span>
+          </div>
+          <div class="bg-slate-950/85 p-2.5 rounded-xl border border-slate-800">
+            <span class="text-amber-400 font-bold block">3. Absturz</span>
+            <span class="text-slate-300">-5 % bis -15 % Dip?</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interaktiver Eigener Schock-Check -->
+      <div class="glass rounded-2xl p-4 border border-amber-500/35 space-y-3">
+        <div><span class="text-[10px] uppercase tracking-wider font-bold text-amber-300">Android-Benachrichtigungen</span><h3 class="text-sm font-bold text-white">Kursalarme</h3><p class="text-[11px] text-slate-400">Alarme werden geprüft, sobald neue Kursdaten geladen werden. Solange die App geöffnet ist, kann sie zusätzlich regelmäßig prüfen. Hintergrund-Push bei geschlossener App benötigt einen separaten Push-Server.</p></div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="text-[10px] text-slate-400">Alarmtyp<select id="alert-direction" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"><option value="above">Kurs steigt über</option><option value="below">Kurs fällt unter</option></select></label>
+          <label class="text-[10px] text-slate-400">Zielkurs<input id="alert-price" type="number" min="0.0001" step="0.0001" placeholder="z. B. 170" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label>
+        </div>
+        <button type="button" id="btn-add-alert" class="w-full py-2.5 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-xs">Benachrichtigungen erlauben & Alarm speichern</button>
+        <div id="alerts-list" class="space-y-2 text-xs"></div>
+      </div>
+      <div class="glass rounded-2xl p-4 border border-cyan-500/35 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-sm font-bold text-white">Eigene Schlagzeile prüfen (3-Fragen-Check)</h3>
+          <span id="custom-rebound-badge" class="px-2 py-0.5 rounded-md bg-slate-800 text-[10px] font-bold text-slate-300">Offen</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+          <select id="chk-cause" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            <option value="2">Ursache: PR-Skandal / Gerücht / Panik</option>
+            <option value="1">Ursache: Einmalige Strafe / Klage</option>
+            <option value="-2">Ursache: Einbruch von Umsatz &amp; Nachfrage</option>
+          </select>
+          <select id="chk-fund" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            <option value="2">Geschäft: Aufträge &amp; Margen stark</option>
+            <option value="0">Geschäft: Leicht abgeschwächt</option>
+            <option value="-2">Geschäft: Kunden springen ab / Schulden</option>
+          </select>
+          <select id="chk-drop" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-white">
+            <option value="2">Kurs: -5 % bis -15 % Panik-Dip</option>
+            <option value="1">Kurs: -3 % bis -5 % Rücksetzer</option>
+            <option value="-1">Kurs: Monatelanger Abwärtstrend</option>
+          </select>
+        </div>
+        <div id="custom-rebound-result" class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-xs text-slate-200 leading-relaxed">
+          Wähle oben die 3 Punkte aus, um eine ehrliche Einschätzung zu erhalten.
+        </div>
+      </div>
+
+      <div id="rebound-cards-list" class="space-y-3"></div>
+    </section>
+
+    <!-- VIEW 3: DETAIL + KAUF-CHECKLISTE -->
+    <section id="view-detail" class="hidden space-y-4">
+      <button type="button" id="btn-back-scanner" class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 bg-slate-800/90 border border-slate-700 px-3 py-2 rounded-xl">
+        ← Zurück zum Scanner
+      </button>
+      <div id="detail-content" class="space-y-4"></div>
+    </section>
+
+    <!-- VIEW 4: SIGNAL-LOGBUCH & TREFFERQUOTE -->
+    <section id="view-logbook" class="hidden space-y-4">
+      <div class="glass rounded-2xl p-4 border border-cyan-500/35 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-cyan-400">Signal-Tracking · lokal im Browser</span>
+            <h2 class="text-base font-bold text-white">Signal-Logbuch &amp; Trefferquote</h2>
+          </div>
+          <button type="button" id="btn-clear-logbook" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-semibold text-slate-300">
+            Logbuch leeren
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-slate-950/85 p-3 rounded-xl border border-slate-800">
+            <div class="text-[10px] text-slate-400">Signale</div>
+            <div id="log-total" class="text-base font-black text-white mt-0.5">0</div>
+          </div>
+          <div class="bg-slate-950/85 p-3 rounded-xl border border-slate-800">
+            <div class="text-[10px] text-slate-400">Trefferquote</div>
+            <div id="log-winrate" class="text-base font-black text-emerald-400 mt-0.5">—</div>
+          </div>
+          <div class="bg-slate-950/85 p-3 rounded-xl border border-slate-800">
+            <div class="text-[10px] text-slate-400">Ø Ergebnis</div>
+            <div id="log-avg" class="text-base font-black text-cyan-400 mt-0.5">—</div>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-slate-400">Nur abgeschlossene Signale fließen in Trefferquote und Ø Ergebnis ein. Offene Signale sind Beobachtungen, keine Trades.</p>
+        <div class="flex flex-wrap gap-2"><button type="button" id="btn-export-data" class="px-3 py-2 rounded-lg bg-slate-800 text-xs font-bold text-cyan-300">Daten exportieren</button><button type="button" id="btn-import-data" class="px-3 py-2 rounded-lg bg-slate-800 text-xs font-bold text-cyan-300">Daten importieren</button><input id="import-data-file" type="file" accept="application/json" class="hidden" /></div>
+        <div id="logbook-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: KURSCHRONIK & SZENARIO-PROGNOSE -->
+    <section id="view-chartbook" class="hidden space-y-4">
+      <div class="glass rounded-2xl p-4 border border-emerald-500/35 space-y-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Echte Marktdaten · Twelve Data</span>
+          <h2 class="text-base font-bold text-white">Kursdatenquelle verbinden</h2>
+          <p class="text-[11px] text-slate-400 mt-1">Lädt historische Tageskerzen (Open/High/Low/Close/Volumen) und aktualisiert Kurs, 52-Wochen-Hoch sowie SMA50/SMA200 aus den gelieferten Daten. Für korrekte Euro-Anzeigen bitte ein EUR-Handelssymbol verwenden.</p>
+        </div>
+        <label class="block text-xs text-slate-300">Twelve Data API-Key
+          <input id="td-api-key" type="password" autocomplete="off" placeholder="API-Key hier einfügen" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block text-xs text-slate-300">Symbol für ausgewählten ETF
+            <input id="td-symbol" type="text" placeholder="Symbol aus Twelve-Data-Suche" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white" />
+          </label>
+          <label class="block text-xs text-slate-300">Handelswährung
+            <select id="td-currency" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"><option value="EUR">EUR</option></select>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="btn-save-market-settings" class="py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-cyan-300 font-bold text-xs">Einstellungen speichern</button>
+          <button type="button" id="btn-fetch-market-data" class="py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">Kurse jetzt laden</button>
+        </div>
+        <div id="market-data-status" class="text-[11px] text-slate-300 bg-slate-950 border border-slate-800 rounded-lg p-2" role="status" aria-live="polite">Noch keine Verbindung eingerichtet. API-Key und Symbol eintragen.</div>
+        <p class="text-[10px] text-slate-500">Anbieter: <a class="underline text-cyan-300" href="https://twelvedata.com/" target="_blank" rel="noopener">Twelve Data</a> · API-Key wird lokal im Browser (nicht verschlüsselt) gespeichert und beim Abruf an Twelve Data gesendet. Verwende keinen Schlüssel mit weitreichenden Berechtigungen. Browserzugriff hängt von Tarif, Symbolabdeckung und CORS-Freigabe des Anbieters ab. Keine Echtzeit-Garantie; Tagesdaten können verzögert sein.</p>
+      </div>
+      <div class="glass rounded-2xl p-4 border border-cyan-500/35 space-y-3">
+        <div>
+          <span class="text-[10px] uppercase tracking-wider font-bold text-cyan-400">Kurschronik · lokale Dokumentation</span>
+          <h2 class="text-base font-bold text-white">Verlauf, Hochs/Tiefs & Szenarien</h2>
+          <p class="text-[11px] text-slate-400 mt-1">Erfasse Kursstände mit Datum, Ereignis und Notiz. Das Diagramm markiert dokumentierte Hochs und Tiefs. Die Daten bleiben lokal in diesem Browser.</p>
+        </div>
+        <label class="block text-xs text-slate-300">ETF auswählen<select id="chart-etf-select" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"></select></label>
+        <div class="grid grid-cols-3 gap-2 text-[10px]">
+          <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-slate-400 block">Aktueller Referenzkurs</span><strong id="chart-current-price" class="text-white text-sm">—</strong></div>
+          <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-slate-400 block">Dokumentiertes Hoch</span><strong id="chart-record-high" class="text-emerald-300 text-sm">—</strong></div>
+          <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-slate-400 block">Dokumentiertes Tief</span><strong id="chart-record-low" class="text-rose-300 text-sm">—</strong></div>
+        </div>
+        <div class="bg-slate-950/80 rounded-xl border border-slate-800 p-2"><div class="h-64"><canvas id="historyChart"></canvas></div></div>
+        <div class="text-[10px] text-amber-300 bg-amber-950/30 border border-amber-500/25 rounded-lg p-2">Keine historischen Kurse automatisch vorhanden. Das Diagramm zeigt ausschließlich deine erfassten Beobachtungen. Die statischen ETF-Stammdaten sind Demo-/Referenzwerte.</div>
+      </div>
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <h3 class="text-sm font-bold text-white">Kursstand oder Ereignis dokumentieren</h3>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="text-[10px] text-slate-400">Datum & Uhrzeit<input id="obs-date" type="datetime-local" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label>
+          <label class="text-[10px] text-slate-400">Kurs (€)<input id="obs-price" type="number" min="0.0001" step="0.0001" placeholder="z. B. 163,42" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label>
+          <label class="text-[10px] text-slate-400">Markierung<select id="obs-kind" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"><option value="normal">Beobachtung</option><option value="high">Wichtiges Hoch</option><option value="low">Wichtiges Tief</option><option value="event">Ereignis / Signal</option></select></label>
+          <label class="text-[10px] text-slate-400">Quelle<input id="obs-source" type="text" placeholder="z. B. Broker / manuell" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label>
+        </div>
+        <textarea id="obs-note" rows="2" placeholder="Was ist passiert? Nachricht, Marktbewegung, Kauf-/Verkaufsgrund ..." class="w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></textarea>
+        <button type="button" id="btn-add-observation" class="w-full py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs">Beobachtung speichern & Diagramm aktualisieren</button>
+        <div id="observation-list" class="space-y-2"></div>
+      </div>
+      <div class="glass rounded-2xl p-4 border border-amber-500/30 space-y-3">
+        <h3 class="text-sm font-bold text-white">Szenario-Rechner / keine Kursvorhersage</h3>
+        <p class="text-[11px] text-slate-400">Rechnet mögliche Werte aus einer frei gewählten jährlichen Rendite. Das ist eine Wenn-dann-Rechnung, keine KI-Prognose und keine Eintrittswahrscheinlichkeit.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="text-[10px] text-slate-400">Angenommene Rendite p.a. (%)<input id="scenario-return" type="number" value="6" step="0.5" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label>
+          <label class="text-[10px] text-slate-400">Zeitraum (Jahre)<input id="scenario-years" type="number" min="1" max="30" value="5" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label>
+        </div>
+        <div id="scenario-results" class="grid grid-cols-3 gap-2 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: MEIN DEPOT & KLUMPENRISIKO-CHECK -->
+    <section id="view-depot" class="hidden space-y-4">
+      <div class="glass rounded-2xl p-4 border border-amber-500/35 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-amber-400">Überschneidungs-Check</span>
+            <h2 class="text-base font-bold text-white">Klumpenrisiko in deinem Depot</h2>
+          </div>
+          <span id="overlap-status-badge" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold">Gut gestreut</span>
+        </div>
+        <p class="text-[10px] text-amber-300">Grobe Modellschätzung aus hinterlegten Länder-/Sektor-Kategorien, keine echte Überschneidung auf Einzeltitelbasis. Tatsächliche Holdings können abweichen.</p>
+      <div id="overlap-content" class="space-y-2 text-xs text-slate-200"></div>
+      </div>
+
+      <div class="glass rounded-2xl p-4 border border-emerald-500/30 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <span class="text-[10px] uppercase tracking-wider font-bold text-emerald-400">Trade Republic Depot</span>
+            <h2 class="text-base font-bold text-white">Positionen &amp; Sparpläne</h2>
+          </div>
+          <button type="button" id="btn-reset-depot" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[10px] font-semibold text-slate-300">
+            Standard
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div class="bg-slate-950/85 p-3 rounded-xl border border-slate-800">
+            <div class="text-[10px] text-slate-400">Depotwert</div>
+            <div id="depot-total-val" class="text-sm sm:text-base font-bold text-white mt-0.5">45,91 €</div>
+          </div>
+          <div class="bg-slate-950/85 p-3 rounded-xl border border-slate-800">
+            <div class="text-[10px] text-slate-400">Sparrate / Mon.</div>
+            <div id="depot-total-rate" class="text-sm sm:text-base font-bold text-emerald-400 mt-0.5">50,00 €</div>
+          </div>
+          <div class="bg-slate-950/85 p-3 rounded-xl border border-slate-800">
+            <div class="text-[10px] text-slate-400">15J Szenario (editierbar)</div>
+            <div id="depot-proj-15y" class="text-sm sm:text-base font-bold text-cyan-400 mt-0.5">17.452 €</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800 space-y-2"><div class="text-[11px] font-bold text-slate-200">Szenario-Annahmen</div><div class="grid grid-cols-3 gap-2"><label class="text-[10px] text-slate-400">Rendite p.a. %<input id="projection-rate" type="number" value="6" step="0.5" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label><label class="text-[10px] text-slate-400">Inflation %<input id="projection-inflation" type="number" value="2" step="0.5" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label><label class="text-[10px] text-slate-400">Kosten p.a. %<input id="projection-fees" type="number" value="0.25" step="0.05" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-xs text-white"></label></div><p class="text-[10px] text-slate-500">Vereinfachtes Rechenbeispiel, keine Prognose; Steuern und individuelle Gebühren fehlen.</p></div>
+        <div class="bg-slate-900/90 p-3.5 rounded-xl border border-slate-800 space-y-2.5">
+          <select id="add-depot-etf" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"></select>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <input id="add-depot-pos" type="number" step="0.01" min="0" placeholder="Position (€)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="add-depot-rate" type="number" step="1" min="0" placeholder="Sparrate (€/Mon)" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+            <input id="add-depot-perf" type="number" step="0.01" placeholder="Perf. % (z.B. -2.32)" class="col-span-2 sm:col-span-1 bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white" />
+          </div>
+          <button type="button" id="btn-add-depot" class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
+            Speichern &amp; Klumpenrisiko neu berechnen
+          </button>
+          <div id="depot-feedback" class="text-[11px] text-emerald-400 font-semibold hidden"></div>
+        </div>
+
+        <div id="depot-list" class="space-y-2.5"></div>
+      </div>
+      <div class="glass rounded-2xl p-4 border border-cyan-500/35 space-y-3">
+        <span class="text-[10px] uppercase tracking-wider font-bold text-cyan-300">Trade-Republic-Kaufvorbereitung</span>
+        <h3 class="text-sm font-bold text-white">Order-Checkliste erstellen</h3>
+        <p class="text-[11px] text-slate-400">Bereitet die Orderdaten vor. Es wird keine Order ausgelöst und es gibt keine direkte Konto-Verbindung zu Trade Republic.</p>
+        <label class="block text-xs text-slate-300">ETF<select id="tr-prep-etf" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white"></select></label>
+        <div class="grid grid-cols-2 gap-2"><label class="text-[10px] text-slate-400">Budget (€)<input id="tr-prep-budget" type="number" min="1" step="1" value="100" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-white"></label><label class="text-[10px] text-slate-400">Limitkurs (optional €)<input id="tr-prep-limit" type="number" min="0" step="0.01" placeholder="optional" class="mt-1 w-full bg-slate-950 border border-slate-700 rounded-lg p-2 text-white"></label></div>
+        <div id="tr-prep-summary" class="bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-200">ETF auswählen, um Kaufdaten vorzubereiten.</div>
+        <div class="grid grid-cols-2 gap-2"><button type="button" id="btn-copy-order" class="py-2.5 rounded-xl bg-slate-800 text-cyan-300 font-bold text-xs">Daten kopieren</button><button type="button" id="btn-open-tr" class="py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs">Trade Republic öffnen</button></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 glass border-t border-slate-800 px-2 py-1.5">
+    <div class="max-w-lg mx-auto grid grid-cols-5 gap-1">
+      <button type="button" data-tab="scanner" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-emerald-400 bg-emerald-500/10">
+        <span class="text-base leading-none">🚀</span>
+        <span class="text-[10px] font-bold mt-1">Scanner</span>
+      </button>
+      <button type="button" data-tab="rebound" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400">
+        <span class="text-base leading-none">⚡</span>
+        <span class="text-[10px] font-semibold mt-1">Panik-Dip</span>
+      </button>
+      <button type="button" data-tab="logbook" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400">
+        <span class="text-base leading-none">📒</span>
+        <span class="text-[10px] font-semibold mt-1">Logbuch</span>
+      </button>
+      <button type="button" data-tab="chartbook" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400">
+        <span class="text-base leading-none">📈</span>
+        <span class="text-[10px] font-semibold mt-1">Diagramm</span>
+      </button>
+      <button type="button" data-tab="depot" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400">
+        <span class="text-base leading-none">🛡️</span>
+        <span class="text-[10px] font-semibold mt-1">Depot</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const CATALYSTS = [
+      { id: "c-chips", horizon: "3–10 Tage (Taktisch)", eventTitle: "Chip-Bewertungen nach Rücksetzer attraktiv bei robustem Gewinnwachstum", whyBoom: "Wenn Kurse fallen, während Margen und Aufträge stark bleiben, setzen bei Halbleitern und KI-Hardware oft Gegenbewegungen ein.", riskWarning: "Hohe Volatilität, starke Konzentration auf wenige US-Werte und Export-/Bewertungsrisiken." },
+      { id: "c-gold", horizon: "5–14 Tage (Absicherung)", eventTitle: "Zentralbanken kaufen weiter Gold & hohe Staatsverschuldung stützt Edelmetalle", whyBoom: "Nach starken Schwankungen greifen Notenbanken und sicherheitsorientierte Käufer oft wieder zu physischem Gold.", riskWarning: "Keine Zinsen/Dividenden; Gegenwind bei steigenden Realzinsen oder starkem US-Dollar." },
+      { id: "c-world", horizon: "Langfristig / Sparplan", eventTitle: "Breite Gewinnentwicklung über Regionen hinweg", whyBoom: "Global gestreute ETFs profitieren über Jahre vom Zinseszins und senken bei Rücksetzern deinen durchschnittlichen Einstiegskurs.", riskWarning: "Vorübergehende Marktrückgänge bleiben möglich; geringere kurzfristige Ausschläge als Branchen-ETFs." },
+      { id: "c-us", horizon: "5–14 Tage (Wachstum)", eventTitle: "Stabile US-Wirtschaft & KI-Infrastruktur-Budgets stützen Großkonzerne", whyBoom: "Starker Cashflow und hohe Investitionen großer US-Konzerne begünstigen Erholungsphasen im S&P 500.", riskWarning: "Hohe Abhängigkeit von USA und US-Dollar (EUR/USD-Wechselkursrisiko)." }
+    ];
+
+    // Rebound / PR-Schock Beispiele (Muster: Panik-Dip vs. echtes Problem)
+    const REBOUND_CASES = [
+      {
+        id: "rb-1",
+        etfId: "smh",
+        type: "PANIK-DIP",
+        badge: "Erholung wahrscheinlich",
+        badgeCls: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+        title: "Halbleiter / KI-Chips: PR-Schlagzeile oder Export-Gerücht",
+        shockDrop: "-8,4 %",
+        cause: "Einmalige Medien-Panik / Schlagzeile um Management oder Export-Spekulation.",
+        fundamentals: "Intakt — Rechenzentren-Nachfrage, Auftragsbestand und Margen bleiben hoch.",
+        verdict: "Typischer Stimmungs-Schock: Sobald die erste Aufregung abebbt, kaufen institutionelle Anleger oft in die Schwäche zurück.",
+        warning: "Kein Blindkauf: Nur prüfen, solange Gewinnprognosen stabil bleiben und kein dauerhaftes Handelsverbot in Kraft tritt."
+      },
+      {
+        id: "rb-2",
+        etfId: "qdve",
+        type: "PANIK-DIP",
+        badge: "Rebound-Kandidat",
+        badgeCls: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40",
+        title: "US-Tech-Giganten: Kartellklage oder Strafzahlung in den News",
+        shockDrop: "-6,1 %",
+        cause: "Rechtliche Schlagzeile oder Einmal-Strafe drückt kurzfristig die Stimmung.",
+        fundamentals: "Intakt — Abo-Umsätze, Cloud-Cashflow und Marktstellung bleiben bestehen.",
+        verdict: "Solange die Strafe aus dem laufenden Gewinn zahlbar ist und das Geschäftsmodell nicht zerschlagen wird, erholen sich Kurse oft binnen Wochen.",
+        warning: "Hohes Klumpenrisiko, falls du schon All-World oder S&P 500 im Depot hast."
+      },
+      {
+        id: "rb-3",
+        etfId: "eimi",
+        type: "ECHTES PROBLEM",
+        badge: "Vorsicht / Kein Blindkauf",
+        badgeCls: "bg-rose-500/20 text-rose-300 border-rose-500/40",
+        title: "Schwache Konjunktur & sinkende Gewinne (Kein bloßer PR-Schock)",
+        shockDrop: "-11,2 %",
+        cause: "Keine einmalige Schlagzeile, sondern dauerhaft niedrigere Nachfrage und sinkende Gewinnmargen.",
+        fundamentals: "Geschwächt — fehlendes Wachstum über mehrere Quartale.",
+        verdict: "Hier liegt kein schneller „Skandal-Rebound“ vor. Ein Einstieg nur wegen des gefallenen Kurses ist riskant („ins fallende Messer greifen“).",
+        warning: "Lieber abwarten, bis sich Umsätze und Trend (SMA 200) wieder stabilisieren."
+      }
+    ];
+
+    const RAW_ETFS = [
+      { id: "vwce", name: "FTSE All-World USD (Acc)", provider: "Vanguard", wkn: "A2PKXG", isin: "IE00BK5BQT80", price: 163.42, high52w: 168.90, sma50: 161.20, sma200: 152.80, ter: "0,22 %", fundSize: "34 Mrd. €", spread: "0,04 %", category: "core", isRebound: false, isTR: true, drift: 0.00022, vol: 0.00055, catalystId: "c-world", exposure: { us: 62, tech: 25, megacaps: 18, gold: 0, europe: 15 } },
+      { id: "iwda", name: "Core MSCI World USD (Acc)", provider: "iShares", wkn: "A0RPWH", isin: "IE00B4L5Y983", price: 108.90, high52w: 112.40, sma50: 107.10, sma200: 101.50, ter: "0,20 %", fundSize: "88 Mrd. €", spread: "0,03 %", category: "core", isRebound: false, isTR: true, drift: 0.00025, vol: 0.00058, catalystId: "c-world", exposure: { us: 72, tech: 26, megacaps: 22, gold: 0, europe: 15 } },
+      { id: "cspx", name: "Core S&P 500 USD (Acc)", provider: "iShares", wkn: "A0YEDG", isin: "IE00B5BMR087", price: 598.40, high52w: 618.00, sma50: 590.50, sma200: 554.00, ter: "0,07 %", fundSize: "105 Mrd. €", spread: "0,02 %", category: "core", isRebound: false, isTR: true, drift: 0.00030, vol: 0.00068, catalystId: "c-us", exposure: { us: 100, tech: 32, megacaps: 30, gold: 0, europe: 0 } },
+      { id: "qdve", name: "S&P 500 Information Tech USD (Acc)", provider: "iShares", wkn: "A142N1", isin: "IE00B3WJKG14", price: 33.75, high52w: 36.80, sma50: 34.10, sma200: 30.90, ter: "0,15 %", fundSize: "11 Mrd. €", spread: "0,05 %", category: "tactical", isRebound: true, isTR: true, drift: 0.00038, vol: 0.00095, catalystId: "c-chips", exposure: { us: 100, tech: 100, megacaps: 65, gold: 0, europe: 0 } },
+      { id: "smh", name: "VanEck Semiconductor UCITS ETF", provider: "VanEck", wkn: "A2QC5J", isin: "IE00BMC38736", price: 44.90, high52w: 49.50, sma50: 45.40, sma200: 41.20, ter: "0,35 %", fundSize: "3,4 Mrd. €", spread: "0,08 %", category: "tactical", isRebound: true, isTR: false, drift: 0.00042, vol: 0.00115, catalystId: "c-chips", exposure: { us: 75, tech: 100, megacaps: 48, gold: 0, europe: 10 } },
+      { id: "igln", name: "Physical Gold USD (Acc)", provider: "iShares", wkn: "A1KWPQ", isin: "IE00B4ND3602", price: 53.20, high52w: 55.40, sma50: 52.30, sma200: 48.60, ter: "0,12 %", fundSize: "17 Mrd. €", spread: "0,04 %", category: "tactical", isRebound: false, isTR: true, drift: 0.00028, vol: 0.00065, catalystId: "c-gold", exposure: { us: 0, tech: 0, megacaps: 0, gold: 100, europe: 0 } },
+      { id: "euwax2", name: "EUWAX Gold II", provider: "Boerse Stuttgart", wkn: "EWG2LD", isin: "DE000EWG2LD7", price: 84.10, high52w: 87.20, sma50: 82.90, sma200: 76.80, ter: "0,00 %", fundSize: "4,8 Mrd. €", spread: "0,07 %", category: "tactical", isRebound: false, isTR: false, drift: 0.00026, vol: 0.00060, catalystId: "c-gold", exposure: { us: 0, tech: 0, megacaps: 0, gold: 100, europe: 0 } },
+      { id: "meud", name: "Core Stoxx Europe 600 EUR (Acc)", provider: "Amundi", wkn: "LYP600", isin: "LU0908500753", price: 254.10, high52w: 262.00, sma50: 250.40, sma200: 241.00, ter: "0,07 %", fundSize: "10 Mrd. €", spread: "0,03 %", category: "core", isRebound: false, isTR: true, drift: 0.00020, vol: 0.00052, catalystId: "c-world", exposure: { us: 0, tech: 8, megacaps: 0, gold: 0, europe: 100 } },
+      { id: "xdwd", name: "MSCI World USD (Acc)", provider: "Xtrackers", wkn: "A1XB5U", isin: "IE00BJ0KDQ92", price: 112.30, high52w: 115.90, sma50: 110.80, sma200: 104.50, ter: "0,19 %", fundSize: "14 Mrd. €", spread: "0,04 %", category: "core", isRebound: false, isTR: true, drift: 0.00024, vol: 0.00058, catalystId: "c-us", exposure: { us: 72, tech: 26, megacaps: 22, gold: 0, europe: 15 } },
+      { id: "eimi", name: "Core MSCI EM IMI USD (Acc)", provider: "iShares", wkn: "A111X9", isin: "IE00BKM4GZ66", price: 34.85, high52w: 36.50, sma50: 34.40, sma200: 32.90, ter: "0,18 %", fundSize: "21 Mrd. €", spread: "0,06 %", category: "core", isRebound: false, isTR: true, drift: 0.00021, vol: 0.00075, catalystId: "c-world", exposure: { us: 0, tech: 22, megacaps: 0, gold: 0, europe: 0 } }
+    ];
+
+    const DEFAULT_DEPOT = [{ etfId: "vwce", position: 45.91, monthly: 50.00, perf: -2.32 }];
+
+    let etfs = RAW_ETFS.map(e => ({
+      ...e,
+      lastTickPct: 0,
+      boomScore: 82,
+      expectedJumpPct: 3.5,
+      series: Array.from({ length: 20 }, (_, i) => Number((e.price * (1 + (i - 19) * 0.0005)).toFixed(2)))
+    }));
+
+    let depotPositions = loadJSON("etf_v4_depot", loadJSON("etf_v3_depot", DEFAULT_DEPOT));
+    let signalLogbook = loadJSON("etf_v4_logbook", []);
+
+    let sparplanMode = false;
+    let activeCatalystIdx = 0;
+    let isRunning = true;
+    let currentView = "scanner";
+    let activeDetailId = null;
+    let detailChart = null;
+    let historyChart = null;
+    let chartObservations = loadJSON("etf_v5_observations", []);
+    let marketHistory = (() => { try { const x=JSON.parse(localStorage.getItem("etf_v6_market_history") || "{}"); return x && typeof x === "object" && !Array.isArray(x) ? x : {}; } catch(e) { return {}; } })();
+    let marketSettings = (() => { try { return JSON.parse(localStorage.getItem("etf_v6_market_settings") || "{}"); } catch(e) { return {}; } })();
+    let tickCount = 0;
+
+    function loadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback.map(x => ({ ...x }));
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : fallback.map(x => ({ ...x }));
+      } catch (e) {
+        return fallback.map(x => ({ ...x }));
+      }
+    }
+    function saveJSON(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+    function getCat(e) { return CATALYSTS.find(c => c.id === e.catalystId) || CATALYSTS[0]; }
+    function distFrom52w(e) { return ((e.price - e.high52w) / e.high52w) * 100; }
+    function trendLabel(e) {
+      if (e.price >= e.sma200 && e.sma50 >= e.sma200) return { text: "Aufwärtstrend (Golden Cross)", cls: "text-emerald-400" };
+      if (e.price >= e.sma200) return { text: "Über 200T-Linie", cls: "text-cyan-400" };
+      return { text: "Unter 200T-Linie (Vorsicht)", cls: "text-amber-400" };
+    }
+
+    function calcLogbookStats() {
+      const closed = signalLogbook.filter(x => x.status === "closed" && Number.isFinite(Number(x.exitPrice)));
+      if (!closed.length) return { total: signalLogbook.length, closed: 0, winRate: null, avg: null };
+      const returns = closed.map(x => ((Number(x.exitPrice) - Number(x.entryPrice)) / Number(x.entryPrice)) * 100);
+      const wins = returns.filter(x => x > 0).length;
+      return { total: signalLogbook.length, closed: closed.length, winRate: Math.round(wins / closed.length * 100), avg: returns.reduce((a,b)=>a+b,0) / returns.length };
+    }
+
+    function addToLogbook(etfId, customLabel) {
+      const e = etfs.find(x => x.id === etfId);
+      if (!e) return;
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      signalLogbook.unshift({
+        id: "sig-" + Date.now(),
+        status: "open",
+        etfId: e.id,
+        entryPrice: e.price,
+        signal: customLabel || (sparplanMode ? "SPARPLAN-CHECK" : "IMPULS-SIGNAL"),
+        date: "Heute " + timeStr
+      });
+      if (signalLogbook.length > 30) signalLogbook = signalLogbook.slice(0, 30);
+      saveJSON("etf_v4_logbook", signalLogbook);
+      updateHeroStatsOnly();
+      if (currentView === "logbook") renderLogbook();
+    }
+
+    function updateHeroStatsOnly() {
+      const st = calcLogbookStats();
+      document.getElementById("winrate-badge").textContent = st.winRate === null
+        ? "Logbuch-Trefferquote: —"
+        : `Trefferquote: ${st.winRate}% (${st.closed} geschlossen)`;
+    }
+
+    function updateCustomReboundCheck() {
+      const score = Number(document.getElementById("chk-cause").value) +
+                    Number(document.getElementById("chk-fund").value) +
+                    Number(document.getElementById("chk-drop").value);
+      const badge = document.getElementById("custom-rebound-badge");
+      const res = document.getElementById("custom-rebound-result");
+
+      if (score >= 4) {
+        badge.textContent = "⚡ Starker Panik-Dip";
+        badge.className = "px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-[10px] font-bold text-emerald-300";
+        res.innerHTML = "<strong class='text-emerald-300'>Muster erkannt (PR-Schock / Panik):</strong> Einmaliger Auslöser bei intaktem Kerngeschäft und spürbarem Kursrücksetzer. Mögliches Prüfmuster, aber keine statistisch belegte Rebound-Wahrscheinlichkeit. Positionsgröße und Risiko prüfen.";
+      } else if (score >= 1) {
+        badge.textContent = "Beobachten";
+        badge.className = "px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/40 text-[10px] font-bold text-amber-300";
+        res.innerHTML = "<strong class='text-amber-300'>Gemischtes Bild:</strong> Kein eindeutiger Panik-Dip. Erst abwarten, ob sich die Lage stabilisiert und das Geschäft robust bleibt.";
+      } else {
+        badge.textContent = "⛔ Eher echtes Problem";
+        badge.className = "px-2 py-0.5 rounded-md bg-rose-500/20 border border-rose-500/40 text-[10px] font-bold text-rose-300";
+        res.innerHTML = "<strong class='text-rose-300'>Warnung:</strong> Deutet eher auf ein strukturelles Problem (z. B. sinkende Nachfrage/Gewinne) hin als auf einen bloßen PR-Skandal. Hier ist kein schneller Rebound zu erwarten.";
+      }
+    }
+
+    function renderReboundCards() {
+      document.getElementById("rebound-cards-list").innerHTML = REBOUND_CASES.map(c => {
+        const e = etfs.find(x => x.id === c.etfId) || etfs[0];
+        return `
+          <div class="glass rounded-2xl p-4 space-y-2.5 border border-slate-800">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="px-2 py-0.5 rounded-md border text-[10px] font-extrabold ${c.badgeCls}">${c.type} • ${c.badge}</span>
+                <h3 class="text-sm font-bold text-white mt-1.5">${c.title}</h3>
+              </div>
+              <span class="text-sm font-black text-rose-400 shrink-0">${c.shockDrop}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+              <div><strong class="text-slate-400 block text-[10px] uppercase">Ursache</strong>${c.cause}</div>
+              <div><strong class="text-slate-400 block text-[10px] uppercase">Kerngeschäft</strong>${c.fundamentals}</div>
+            </div>
+            <p class="text-xs text-slate-200 leading-relaxed"><strong>Einschätzung:</strong> ${c.verdict}</p>
+            <p class="text-[11px] text-amber-200/90 leading-relaxed"><strong>Warn-Check:</strong> ${c.warning}</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button type="button" data-etf-id="${e.id}" class="etf-card px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-emerald-300">${e.wkn} ansehen (${e.price.toFixed(2).replace(".", ",")} €)</button>
+              <button type="button" data-log-rebound="${e.id}" class="btn-log-rebound px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/30 text-xs font-bold text-cyan-300">+ Als Rebound loggen</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function calculateScore(e) {
+      // Heuristik aus den vorhandenen statischen Beispieldaten; keine Prognose.
+      const trend = e.price >= e.sma200 ? 20 : 5;
+      const cross = e.sma50 >= e.sma200 ? 15 : 5;
+      const drawdown = Math.max(0, Math.min(15, Math.abs(Math.min(0, distFrom52w(e))) * 1.5));
+      const cost = Math.max(0, 10 - (parseFloat(e.ter.replace(",", ".")) || 0.3) * 20);
+      const size = parseFloat(String(e.fundSize).replace(",", ".")) || 0;
+      const liquidity = size >= 10 ? 10 : size >= 3 ? 7 : 3;
+      const diversification = e.category === "core" ? 10 : 5;
+      const volatilityPenalty = e.category === "tactical" ? 8 : 2;
+      const score = Math.round(trend + cross + drawdown + cost + liquidity + diversification + 20 - volatilityPenalty);
+      e.scoreParts = { trend, cross, drawdown, cost, liquidity, diversification, risk: volatilityPenalty };
+      return Math.max(0, Math.min(100, score));
+    }
+
+    function runEngine() {
+      etfs.forEach(e => {
+        e.lastTickPct = 0;
+        e.boomScore = calculateScore(e);
+        e.expectedJumpPct = null;
+      });
+      document.getElementById("engine-badge").textContent = "DEMO-DATEN · KEIN LIVE-FEED";
+      updateHeroStatsOnly();
+      const top = [...etfs].sort((a, b) => b.boomScore - a.boomScore)[0];
+      const topCat = CATALYSTS[activeCatalystIdx] || getCat(top);
+      const tr = trendLabel(top);
+      const d52 = distFrom52w(top).toFixed(2).replace(".", ",");
+      document.getElementById("mode-banner-pill").textContent = sparplanMode ? "🌱 Sparplan-Modus (Heuristik)" : "🔎 Demo-Scanner · Heuristik";
+      document.getElementById("hero-headline").textContent = `${top.provider} ${top.name} (${top.wkn}) — Modellscore ${top.boomScore}/100`;
+      document.getElementById("hero-cause-effect").textContent = `Score aus Trend, Abstand zum 52W-Hoch, Kosten, Fondsgröße, Diversifikation und Risikopenalty. ${topCat.eventTitle}. Alle zugrunde liegenden Kennzahlen sind statische Beispielwerte; der Score ist nicht validiert.`;
+      document.getElementById("hero-risk-box").innerHTML = `<strong class="text-amber-300">Risiko &amp; Datenhinweis:</strong> ${topCat.riskWarning} Keine Echtzeitdaten; bitte Datenquelle und Aktualität extern prüfen.`;
+      document.getElementById("hero-tags").innerHTML = `<span class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold">${top.price.toFixed(2).replace(".", ",")} € · Demo</span><span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-bold">52W-Hoch: ${d52} % · statisch</span><span class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-bold">Trend: ${tr.text}</span>`;
+      document.getElementById("btn-open-hero-etf").dataset.heroId = top.id;
+      document.getElementById("btn-log-hero").dataset.logId = top.id;
+      if (currentView === "scanner") renderScanner();
+      if (currentView === "rebound") renderReboundCards();
+      if (currentView === "logbook") renderLogbook();
+      if (currentView === "detail" && activeDetailId) openDetail(activeDetailId, true);
+      if (currentView === "depot") renderOverlapCheck();
+    }
+
+    function renderScanner() {
+      const q = document.getElementById("search-input").value.trim().toLowerCase();
+      const mode = document.getElementById("filter-mode").value;
+
+      const list = etfs.filter(e => {
+        const d52 = distFrom52w(e);
+        const okMode =
+          mode === "all" ||
+          mode === e.category ||
+          (mode === "rebound" && e.isRebound) ||
+          (mode === "tr" && e.isTR) ||
+          (mode === "above200" && e.price >= e.sma200) ||
+          (mode === "discount" && d52 <= -3);
+        const okSearch = !q || e.name.toLowerCase().includes(q) || e.wkn.toLowerCase().includes(q) || e.isin.toLowerCase().includes(q) || e.provider.toLowerCase().includes(q);
+        return okMode && okSearch;
+      }).sort((a, b) => b.boomScore - a.boomScore);
+
+      document.getElementById("scanner-count-label").textContent = `${list.length} ETFs`;
+      document.getElementById("etf-list").innerHTML = list.map(e => {
+        const d52 = distFrom52w(e).toFixed(2).replace(".", ",");
+        const tr = trendLabel(e);
+        const tickCol = e.lastTickPct >= 0 ? "text-emerald-400" : "text-rose-400";
+        return `
+          <div role="button" tabindex="0" data-etf-id="${e.id}" class="etf-card clickable glass rounded-2xl p-4 hover:border-emerald-500/50 transition space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-1.5 flex-wrap text-[10px] font-bold text-slate-400">
+                  <span>${e.provider} • WKN ${e.wkn}</span>
+                  ${e.isTR ? '<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">TR</span>' : ''}
+                  ${e.isRebound ? '<span class="px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300">⚡ Rebound</span>' : ''}
+                </div>
+                <h3 class="text-sm font-bold text-white mt-0.5">${e.name}</h3>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-sm font-black text-white">${e.price.toFixed(2).replace(".", ",")} €</div>
+                <div class="text-[10px] font-bold ${tickCol}">Demo-Daten</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 text-[10px] bg-slate-950/80 p-2 rounded-xl border border-slate-800/80">
+              <div><span class="text-slate-400 block">52W-Hoch</span><strong class="text-amber-300">${d52} %</strong></div>
+              <div><span class="text-slate-400 block">TER / Spread</span><strong class="text-white">${e.ter} / ${e.spread}</strong></div>
+              <div><span class="text-slate-400 block">Volumen</span><strong class="text-cyan-300">${e.fundSize}</strong></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] pt-1">
+              <span class="font-bold ${tr.cls}">${tr.text}</span>
+              <span class="font-extrabold text-emerald-400">Modellscore ${e.boomScore}/100 →</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openDetail(id, silent = false) {
+      activeDetailId = id;
+      const e = etfs.find(x => x.id === id);
+      if (!e) return;
+      const cat = getCat(e);
+      const tr = trendLabel(e);
+      const d52 = distFrom52w(e).toFixed(2).replace(".", ",");
+
+      currentView = "detail";
+      ["scanner", "rebound", "logbook", "chartbook", "depot"].forEach(v => document.getElementById("view-" + v).classList.add("hidden"));
+      document.getElementById("view-detail").classList.remove("hidden");
+
+      document.getElementById("detail-content").innerHTML = `
+        <div class="glass rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span class="text-xs font-bold text-emerald-400">${e.provider} • WKN ${e.wkn} • ISIN ${e.isin}${["igln","euwax2"].includes(e.id) ? " • Gold-ETC/ETP-Struktur prüfen" : ""}</span>
+              <h2 class="text-lg font-extrabold text-white mt-0.5">${e.name}</h2>
+            </div>
+            <div class="text-right">
+              <div class="text-xl font-black text-white">${e.price.toFixed(2).replace(".", ",")} €</div>
+              <div class="text-[11px] font-bold ${tr.cls}">${tr.text}</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">52W-Hoch</span><strong>${e.high52w.toFixed(2).replace(".", ",")} € (${d52}%)</strong></div>
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">SMA 50 / SMA 200</span><strong>${e.sma50.toFixed(0)} / ${e.sma200.toFixed(0)} €</strong></div>
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">TER / Spread</span><strong>${e.ter} / ${e.spread}</strong></div>
+            <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800"><span class="text-[10px] text-slate-400 block">Fondsvolumen</span><strong>${e.fundSize}</strong></div>
+          </div>
+          <p class="text-[10px] text-amber-300">Diagramm: synthetische Demo-Reihe, keine historischen Börsenkurse.</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]">${Object.entries(e.scoreParts || {}).map(([k,v]) => `<div class="bg-slate-950 border border-slate-800 rounded-lg p-2"><span class="text-slate-400 block">${({trend:"Trend",cross:"SMA-Lage",drawdown:"Rücksetzer",cost:"Kosten",liquidity:"Fondsgröße",diversification:"Core-Faktor",risk:"Risikoabzug"})[k] || k}</span><strong>${v} Punkte</strong></div>`).join("")}</div><div class="h-44 w-full"><canvas id="detailChart"></canvas></div>
+          <div class="p-3.5 rounded-xl bg-amber-950/35 border border-amber-500/30 text-xs text-amber-100">
+            <strong class="text-amber-300">Risiko &amp; Gegenargumente:</strong> ${cat.riskWarning}
+          </div>
+          <div class="bg-slate-950/90 p-3.5 rounded-xl border border-cyan-500/30 space-y-2">
+            <div class="text-xs font-extrabold text-cyan-300 uppercase">Kauf- &amp; Disziplin-Checkliste</div>
+            <label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" class="accent-emerald-500 w-4 h-4" /> Passt zu meinem Anlagehorizont?</label>
+            <label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" class="accent-emerald-500 w-4 h-4" /> Klumpenrisiko im Depot geprüft?</label>
+            <label class="flex items-center gap-2 text-xs text-slate-200"><input type="checkbox" class="accent-emerald-500 w-4 h-4" /> Notreserve vorhanden?</label>
+            <button type="button" data-log-detail="${e.id}" class="btn-log-detail w-full mt-2 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs">
+              Signal im Logbuch speichern (${e.price.toFixed(2).replace(".", ",")} €)
+            </button>
+          </div>
+        </div>
+      `;
+
+      if (detailChart) detailChart.destroy();
+      detailChart = new Chart(document.getElementById("detailChart").getContext("2d"), {
+        type: "line",
+        data: {
+          labels: e.series.map((_, i) => "Demo " + (i + 1)),
+          datasets: [
+            { label: "Kurs (€)", data: e.series, borderColor: "#10b981", tension: 0.3, pointRadius: 1.5 },
+            { label: "SMA 200 · statischer Referenzwert (€)", data: e.series.map(() => e.sma200), borderColor: "#38bdf8", borderDash: [4, 4], pointRadius: 0 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: silent ? false : undefined,
+          plugins: { legend: { labels: { color: "#94a3b8", font: { size: 10 } } } },
+          scales: {
+            x: { ticks: { color: "#64748b", font: { size: 9 }, maxTicksLimit: 7 }, grid: { display: false } },
+            y: { ticks: { color: "#64748b", font: { size: 9 } }, grid: { color: "rgba(51,65,85,0.3)" } }
+          }
+        }
+      });
+      if (!silent) window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderLogbook() {
+      const st = calcLogbookStats();
+      document.getElementById("log-total").textContent = st.total;
+      document.getElementById("log-winrate").textContent = st.winRate === null ? "—" : st.winRate + " %";
+      document.getElementById("log-avg").textContent = st.avg === null ? "—" : ((st.avg >= 0 ? "+" : "") + st.avg.toFixed(2).replace(".", ",") + " %");
+      const listEl = document.getElementById("logbook-list");
+      if (signalLogbook.length === 0) {
+        listEl.innerHTML = `<div class="p-4 text-center text-xs text-slate-400 bg-slate-950/60 rounded-xl">Noch keine Signale gespeichert.</div>`;
+        return;
+      }
+      listEl.innerHTML = signalLogbook.map(item => {
+        const e = etfs.find(x => x.id === item.etfId) || etfs[0];
+        const diffPct = item.status === "closed" ? ((Number(item.exitPrice) - item.entryPrice) / item.entryPrice) * 100 : null;
+        return `
+          <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-bold text-white">${e.provider} ${e.name} (${e.wkn})</div>
+              <div class="text-[11px] text-slate-400">${item.date} • ${item.signal} • Einstieg: ${Number(item.entryPrice).toFixed(2).replace(".", ",")} € • ${item.status === "closed" ? "geschlossen" : "offen"}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="font-black text-white">${item.status === "closed" ? Number(item.exitPrice).toFixed(2).replace(".", ",") + " €" : "Offen · Demo-Referenz " + e.price.toFixed(2).replace(".", ",") + " €"}</div>
+              <div class="font-extrabold ${diffPct === null ? 'text-slate-400' : diffPct >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${diffPct === null ? "Nicht gewertet" : (diffPct >= 0 ? "+" : "") + diffPct.toFixed(2).replace(".", ",") + " %"}</div>${item.status !== "closed" ? `<button type="button" data-close-signal="${item.id}" class="btn-close-signal mt-1 text-[10px] text-cyan-300 underline">Zum Demo-Referenzkurs schließen</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderOverlapCheck() {
+      const total = depotPositions.reduce((s, p) => s + (Number(p.position) || 0), 0);
+      if (total <= 0) {
+        document.getElementById("overlap-content").innerHTML = `<p class="text-slate-400">Füge zuerst Positionen hinzu.</p>`;
+        return;
+      }
+      let us = 0, tech = 0, megacaps = 0, gold = 0, europe = 0;
+      depotPositions.forEach(p => {
+        const e = etfs.find(x => x.id === p.etfId) || etfs[0];
+        const w = (Number(p.position) || 0) / total;
+        us += e.exposure.us * w; tech += e.exposure.tech * w; megacaps += e.exposure.megacaps * w; gold += e.exposure.gold * w; europe += e.exposure.europe * w;
+      });
+      const warn = tech >= 40 || megacaps >= 30 || us >= 80;
+      const badge = document.getElementById("overlap-status-badge");
+      badge.textContent = warn ? "⚠ Erhöhtes Klumpenrisiko" : "✓ Gut gestreut";
+      badge.className = warn ? "px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold border border-amber-500/40" : "px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 text-xs font-bold border border-emerald-500/30";
+      const bar = (label, val, color) => `
+        <div class="space-y-1"><div class="flex justify-between text-[11px]"><span>${label}</span><strong>${val.toFixed(1).replace(".", ",")} %</strong></div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="${color} h-full" style="width:${Math.min(100, val)}%"></div></div></div>`;
+      document.getElementById("overlap-content").innerHTML =
+        bar("USA-Anteil", us, us > 75 ? "bg-amber-400" : "bg-cyan-400") +
+        bar("Tech- & IT-Anteil", tech, tech > 40 ? "bg-rose-400" : "bg-emerald-400") +
+        bar("Top-Megacaps (Apple/Microsoft/Nvidia)", megacaps, megacaps > 30 ? "bg-amber-400" : "bg-emerald-400") +
+        bar("Europa-Anteil", europe, "bg-blue-400") +
+        bar("Gold / Rohstoff-Puffer", gold, "bg-yellow-400");
+    }
+
+    function populateDepotSelect() {
+      document.getElementById("add-depot-etf").innerHTML = etfs.map(e => `<option value="${e.id}">${e.provider} ${e.name} (${e.wkn})</option>`).join("");
+    }
+
+    function renderDepot() {
+      const total = depotPositions.reduce((s, p) => s + (Number(p.position) || 0), 0);
+      const rate = depotPositions.reduce((s, p) => s + (Number(p.monthly) || 0), 0);
+      document.getElementById("depot-total-val").textContent = total.toFixed(2).replace(".", ",") + " €";
+      document.getElementById("depot-total-rate").textContent = rate.toFixed(2).replace(".", ",") + " €";
+      const nominal = Number(document.getElementById("projection-rate").value) || 0;
+      const inflation = Number(document.getElementById("projection-inflation").value) || 0;
+      const fees = Number(document.getElementById("projection-fees").value) || 0;
+      const r = (nominal - fees) / 100 / 12, n = 15 * 12;
+      const future = Math.abs(r) < 1e-9 ? total + rate*n : total*Math.pow(1+r,n) + rate*((Math.pow(1+r,n)-1)/r);
+      const real = future / Math.pow(1 + inflation/100, 15);
+      document.getElementById("depot-proj-15y").textContent = Math.round(real).toLocaleString("de-DE") + " € real";
+      document.getElementById("depot-list").innerHTML = depotPositions.map((p, idx) => {
+        const e = etfs.find(x => x.id === p.etfId) || etfs[0];
+        const perf = Number(p.perf) || 0;
+        return `
+          <div class="bg-slate-950/85 border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-bold text-white">${e.provider} ${e.name} (${e.wkn})</div>
+              <div class="text-[11px] text-slate-400">Position: <strong class="text-white">${Number(p.position).toFixed(2).replace(".", ",")} €</strong> • Sparplan: <strong class="text-emerald-400">${Number(p.monthly).toFixed(0)} €/M</strong> • Perf.: <strong class="${perf >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${perf >= 0 ? '+' : ''}${perf.toFixed(2).replace(".", ",")} %</strong></div>
+            </div>
+            <button type="button" data-del-idx="${idx}" class="btn-del-pos text-xs text-slate-500 hover:text-rose-400 px-2 py-1">Löschen</button>
+          </div>
+        `;
+      }).join("");
+      renderOverlapCheck();
+    }
+
+    function populateChartEtfs() {
+      const sel = document.getElementById("chart-etf-select");
+      sel.innerHTML = etfs.map(e => `<option value="${e.id}">${e.provider} · ${e.name}</option>`).join("");
+      if (activeDetailId) sel.value = activeDetailId;
+    }
+
+    function applyStoredMarketData() {
+      etfs.forEach(e => {
+        const rows=marketHistory[e.id] || []; if(!rows.length) return;
+        const closes=rows.map(x=>Number(x.close)).filter(x=>Number.isFinite(x)&&x>0); if(!closes.length) return;
+        const avg=n=>closes.length>=n?closes.slice(-n).reduce((a,b)=>a+b,0)/n:closes.reduce((a,b)=>a+b,0);
+        const recent=rows.slice(-252); const highs=recent.map(x=>Number(x.high)).filter(Number.isFinite);
+        e.price=closes[closes.length-1]; e.currency=(rows[rows.length-1].currency||"EUR"); e.marketDataSource="Twelve Data"; e.marketDataAt=rows[rows.length-1].datetime;
+        if(highs.length) e.high52w=Math.max(...highs);
+        e.sma50=avg(50); e.sma200=avg(200); e.series=closes.slice(-20);
+        if(closes.length>1) e.lastTickPct=(closes[closes.length-1]/closes[closes.length-2]-1)*100;
+      });
+      if(etfs.some(e=>e.marketDataSource)) { const b=document.getElementById("engine-badge"); if(b) { b.textContent="ECHTE TAGESDATEN VERFÜGBAR"; b.className="px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300"; } }
+    }
+    function saveMarketHistory() { try { localStorage.setItem("etf_v6_market_history", JSON.stringify(marketHistory)); } catch(e) { setMarketStatus("Speichern fehlgeschlagen: Browser-Speicher ist möglicherweise voll.", true); } }
+    function setMarketStatus(message, isError=false) {
+      const el=document.getElementById("market-data-status"); if(!el) return;
+      el.textContent=message; el.className="text-[11px] bg-slate-950 border rounded-lg p-2 "+(isError?"text-rose-300 border-rose-500/40":"text-slate-300 border-slate-800");
+    }
+    function loadMarketSettingsForSelection() {
+      const id=document.getElementById("chart-etf-select").value || etfs[0].id;
+      const cfg=marketSettings[id] || {};
+      document.getElementById("td-api-key").value=marketSettings.apiKey || "";
+      document.getElementById("td-symbol").value=cfg.symbol || "";
+      document.getElementById("td-currency").value=cfg.currency || "EUR";
+      const hist=marketHistory[id];
+      if(hist && hist.length) setMarketStatus(`${hist.length} echte Tagesdaten gespeichert. Letzter Datenpunkt: ${hist[hist.length-1].datetime}. Quelle: Twelve Data.`);
+      else setMarketStatus("Noch keine Kursdaten für diesen ETF geladen. API-Key und Börsensymbol eintragen.");
+    }
+    function saveMarketSettings() {
+      const id=document.getElementById("chart-etf-select").value || etfs[0].id;
+      const apiKey=document.getElementById("td-api-key").value.trim();
+      const symbol=document.getElementById("td-symbol").value.trim();
+      const currency=document.getElementById("td-currency").value;
+      if(!apiKey || !symbol) { setMarketStatus("Bitte API-Key und Börsensymbol eintragen.", true); return false; }
+      marketSettings.apiKey=apiKey; marketSettings[id]={...(marketSettings[id]||{}),symbol,currency};
+      try { localStorage.setItem("etf_v6_market_settings", JSON.stringify(marketSettings)); } catch(e) { setMarketStatus("Einstellungen konnten nicht gespeichert werden.", true); return false; }
+      setMarketStatus(`Einstellungen für ${id.toUpperCase()} gespeichert. Symbol: ${symbol} · ${currency}.`); return true;
+    }
+    async function fetchMarketData() {
+      if(!saveMarketSettings()) return;
+      const id=document.getElementById("chart-etf-select").value || etfs[0].id;
+      const cfg=marketSettings[id], key=marketSettings.apiKey;
+      const btn=document.getElementById("btn-fetch-market-data"); btn.disabled=true; btn.textContent="Lade Daten …";
+      setMarketStatus(`Verbinde mit Twelve Data für ${cfg.symbol} …`);
+      try {
+        const url=new URL("https://api.twelvedata.com/time_series");
+        url.searchParams.set("symbol",cfg.symbol); url.searchParams.set("interval","1day"); url.searchParams.set("outputsize","500"); url.searchParams.set("apikey",key); url.searchParams.set("format","JSON");
+        const response=await fetch(url.toString(), {headers:{"Accept":"application/json"}});
+        if(!response.ok) throw new Error(`HTTP ${response.status}`);
+        const json=await response.json();
+        if(json.status==="error" || json.code || !Array.isArray(json.values)) throw new Error(json.message || json.msg || "Keine Kursdaten erhalten. Symbol/API-Key/Tarif prüfen.");
+        const metaCurrency=(json.meta && json.meta.currency) ? String(json.meta.currency).toUpperCase() : cfg.currency;
+        if(metaCurrency!==cfg.currency) throw new Error(`Währungsabweichung: Anbieter meldet ${metaCurrency}, ausgewählt ist ${cfg.currency}. Bitte passende Börsennotierung wählen.`);
+        const rows=json.values.map(v=>({datetime:v.datetime,open:Number(v.open),high:Number(v.high),low:Number(v.low),close:Number(v.close),volume:Number(v.volume)||0,source:"Twelve Data",currency:metaCurrency})).filter(v=>v.datetime && Number.isFinite(v.close) && v.close>0).reverse();
+        if(rows.length<2) throw new Error("Zu wenige gültige Tagesdaten erhalten.");
+        marketHistory[id]=rows; saveMarketHistory();
+        const e=etfs.find(x=>x.id===id);
+        if(e) {
+          const closes=rows.map(x=>x.close), latest=rows[rows.length-1];
+          e.price=latest.close; e.currency=metaCurrency; e.marketDataSource="Twelve Data"; e.marketDataAt=latest.datetime;
+          e.high52w=Math.max(...rows.slice(-252).map(x=>x.high));
+          const avg=n=>closes.length>=n?closes.slice(-n).reduce((a,b)=>a+b,0)/n:null;
+          e.sma50=avg(50) ?? avg(closes.length); e.sma200=avg(200) ?? avg(closes.length);
+          e.series=closes.slice(-20); e.lastTickPct=rows.length>1?((latest.close/rows[rows.length-2].close)-1)*100:0;
+          checkPriceAlerts(id, latest.close);
+          renderTradePrep();
+        }
+        const topBadge=document.getElementById("engine-badge"); if(topBadge){topBadge.textContent="ECHTE TAGESDATEN VERFÜGBAR";topBadge.className="px-1.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-bold text-emerald-300";}
+        setMarketStatus(`${rows.length} Tageskerzen geladen. Letzter Schlusskurs: ${rows[rows.length-1].close.toFixed(4)} ${metaCurrency} (${rows[rows.length-1].datetime}). 52W-Hoch und SMA50/SMA200 neu berechnet. Datenquelle: Twelve Data.`);
+        renderChartbook(); renderScanner();
+      } catch(err) {
+        setMarketStatus(`Kursabruf fehlgeschlagen: ${err.message}. Prüfe API-Key, Symbolformat, Tarif/Limit und ob der Anbieter Browserzugriffe erlaubt.`, true);
+      } finally { btn.disabled=false; btn.textContent="Kurse jetzt laden"; }
+    }
+
+    function renderChartbook() {
+      const id = document.getElementById("chart-etf-select").value || etfs[0].id;
+      const e = etfs.find(x => x.id === id) || etfs[0];
+      const currency = e.currency || "EUR";
+      const apiRows = (marketHistory[id] || []).map(x => ({
+        id: null, datetime: x.datetime, price: Number(x.close), kind: "normal",
+        source: "Twelve Data", note: `Tageskerze · Hoch ${x.high} · Tief ${x.low} · Volumen ${x.volume}`,
+        high: x.high, low: x.low, open: x.open, volume: x.volume, market: true
+      }));
+      const manualRows = chartObservations.filter(x => x.etfId === id).map(x => ({
+        id: x.id, datetime: x.at, price: Number(x.price), kind: x.kind || "normal",
+        source: x.source || "manuell", note: x.note || "Keine Notiz", manual: true
+      }));
+      const rows = [...apiRows, ...manualRows].filter(x => Number.isFinite(x.price) && x.datetime).sort((a,b) => new Date(a.datetime)-new Date(b.datetime));
+      const prices = rows.map(x => x.price);
+      const hasMarket = apiRows.length > 0;
+      const highs = apiRows.length ? apiRows.map(x=>Number(x.high)).filter(Number.isFinite) : prices;
+      const lows = apiRows.length ? apiRows.map(x=>Number(x.low)).filter(Number.isFinite) : prices;
+      document.getElementById("chart-current-price").textContent = `${Number(e.price).toFixed(2).replace(".",",")} ${currency} · ${hasMarket ? "Twelve Data" : "Demo"}`;
+      document.getElementById("chart-record-high").textContent = highs.length ? `${Math.max(...highs).toFixed(2).replace(".",",")} ${currency}` : "Noch offen";
+      document.getElementById("chart-record-low").textContent = lows.length ? `${Math.min(...lows).toFixed(2).replace(".",",")} ${currency}` : "Noch offen";
+      const years = Math.max(1,Math.min(30,Number(document.getElementById("scenario-years").value)||5));
+      const rate = Number(document.getElementById("scenario-return").value);
+      const base = hasMarket ? Number(apiRows[apiRows.length-1].price) : (prices.length ? prices[prices.length-1] : Number(e.price));
+      const futureLabel = `Szenario +${years} J.`;
+      const labels = rows.map(x => new Date(x.datetime).toLocaleDateString("de-DE"));
+      labels.push(futureLabel);
+      const endpoint = (value) => { const a=Array(rows.length+1).fill(null); if(rows.length) a[rows.length-1]=base; a[rows.length]=value; return a; };
+      if (historyChart) historyChart.destroy();
+      historyChart = new Chart(document.getElementById("historyChart").getContext("2d"), {
+        type:"line", data:{ labels, datasets:[
+          {label:`Kurs (${currency}) · ${hasMarket?"Twelve Data + manuell":"manuell"}`,data:[...rows.map(x=>x.price),null],borderColor:"#22d3ee",backgroundColor:"rgba(34,211,238,.12)",tension:0.15,pointRadius:[...rows.map(x=>x.kind==="high"||x.kind==="low"?6:2),0],pointBackgroundColor:[...rows.map(x=>x.kind==="high"?"#34d399":x.kind==="low"?"#fb7185":x.kind==="event"?"#fbbf24":"#22d3ee"),"#22d3ee"],spanGaps:false},
+          {label:"Negativ −5 % p.a. (Szenario)",data:endpoint(base*Math.pow(.95,years)),borderColor:"#fb7185",borderDash:[5,4],pointRadius:4,spanGaps:true},
+          {label:`Annahme ${rate}% p.a. (Szenario)`,data:endpoint(base*Math.pow(1+rate/100,years)),borderColor:"#38bdf8",borderDash:[5,4],pointRadius:4,spanGaps:true},
+          {label:"Positiv +8 % p.a. (Szenario)",data:endpoint(base*Math.pow(1.08,years)),borderColor:"#34d399",borderDash:[5,4],pointRadius:4,spanGaps:true}
+        ]}, options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{color:"#cbd5e1",font:{size:10}}},tooltip:{callbacks:{afterLabel:(ctx)=>{const r=rows[ctx.dataIndex];return r?`${(r.kind||"normal").toUpperCase()} · ${r.note||"Keine Notiz"} · Quelle: ${r.source||"nicht angegeben"}${r.high?` · Tageshoch ${r.high} / Tagestief ${r.low}`:""}`:"";}}}},scales:{x:{ticks:{color:"#94a3b8",maxTicksLimit:6},grid:{display:false}},y:{ticks:{color:"#94a3b8"},grid:{color:"rgba(71,85,105,.25)"}}}}
+      });
+      const list = rows.slice().reverse();
+      document.getElementById("observation-list").innerHTML = list.length ? list.slice(0,100).map(x => {
+        const del = x.manual ? `<button type="button" data-del-observation="${x.id}" class="text-rose-300 px-2">Löschen</button>` : `<span class="text-cyan-300">API</span>`;
+        return `<div class="bg-slate-950 border border-slate-800 rounded-lg p-2 text-[11px] flex justify-between gap-2"><div><strong class="text-white">${new Date(x.datetime).toLocaleString("de-DE")} · ${x.price.toFixed(2).replace(".",",")} ${currency}</strong><div class="text-slate-400">${(x.kind||"KURSKERZE").toUpperCase()} · ${x.note||"Keine Notiz"} · ${x.source||"Quelle nicht angegeben"}</div></div>${del}</div>`;
+      }).join("") : `<div class="text-[11px] text-slate-500">Noch keine Beobachtungen dokumentiert. Verbinde eine Kursquelle oder trage einen Kursstand ein.</div>`;
+      renderScenario(e);
+    }
+
+    function renderScenario(e) {
+      const hist=marketHistory[e.id]||[]; const base = hist.length ? Number(hist[hist.length-1].close) : Number(e.price), rate = Number(document.getElementById("scenario-return").value), years = Math.max(1,Math.min(30,Number(document.getElementById("scenario-years").value)||5));
+      const values = [{name:"Negativ · −5 % p.a.",r:-5,cls:"text-rose-300"},{name:`Annahme · ${rate}% p.a.`,r:rate,cls:"text-cyan-300"},{name:"Positiv · +8 % p.a.",r:8,cls:"text-emerald-300"}];
+      document.getElementById("scenario-results").innerHTML = values.map(v=>`<div class="bg-slate-950 border border-slate-800 rounded-lg p-2"><span class="${v.cls} block font-bold">${v.name}</span><strong class="text-white block mt-1">${(base*Math.pow(1+v.r/100,years)).toFixed(2).replace(".",",")} €</strong><span class="text-slate-500">in ${years} J.</span></div>`).join("");
+    }
+
+    function switchTab(tab) {
+      currentView = tab;
+      ["scanner", "rebound", "detail", "logbook", "chartbook", "depot"].forEach(v => document.getElementById("view-" + v).classList.add("hidden"));
+      document.getElementById("view-" + tab).classList.remove("hidden");
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const active = btn.dataset.tab === tab || (tab === "detail" && btn.dataset.tab === "scanner");
+        btn.classList.toggle("text-emerald-400", active);
+        btn.classList.toggle("bg-emerald-500/10", active);
+        btn.classList.toggle("text-slate-400", !active);
+      });
+      if (tab === "scanner") renderScanner();
+      if (tab === "rebound") { updateCustomReboundCheck(); renderReboundCards(); }
+      if (tab === "logbook") renderLogbook();
+      if (tab === "chartbook") { populateChartEtfs(); renderChartbook(); }
+      if (tab === "depot") renderDepot();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Events
+    document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.getElementById("chart-etf-select").addEventListener("change", () => { loadMarketSettingsForSelection(); renderChartbook(); });
+    document.getElementById("btn-save-market-settings").addEventListener("click", saveMarketSettings);
+    document.getElementById("btn-fetch-market-data").addEventListener("click", fetchMarketData);
+    ["scenario-return","scenario-years"].forEach(id=>document.getElementById(id).addEventListener("input",()=>{const e=etfs.find(x=>x.id===document.getElementById("chart-etf-select").value)||etfs[0];renderScenario(e);}));
+    document.getElementById("btn-add-observation").addEventListener("click",()=>{
+      const etfId=document.getElementById("chart-etf-select").value; const price=Number(document.getElementById("obs-price").value); const at=document.getElementById("obs-date").value;
+      if(!Number.isFinite(price)||price<=0||!at){alert("Bitte Datum und einen gültigen Kurs über 0 eingeben.");return;}
+      chartObservations.push({id:"obs-"+Date.now(),etfId,price,at:new Date(at).toISOString(),kind:document.getElementById("obs-kind").value,source:document.getElementById("obs-source").value.trim(),note:document.getElementById("obs-note").value.trim()});
+      saveJSON("etf_v5_observations",chartObservations); document.getElementById("obs-price").value="";document.getElementById("obs-note").value="";renderChartbook();
+    });
+    document.getElementById("observation-list").addEventListener("click",ev=>{const b=ev.target.closest("[data-del-observation]");if(!b)return;chartObservations=chartObservations.filter(x=>x.id!==b.dataset.delObservation);saveJSON("etf_v5_observations",chartObservations);renderChartbook();});
+    document.getElementById("btn-back-scanner").addEventListener("click", () => { activeDetailId = null; switchTab("scanner"); });
+    document.getElementById("btn-open-hero-etf").addEventListener("click", ev => openDetail(ev.currentTarget.dataset.heroId || "vwce"));
+    document.getElementById("btn-log-hero").addEventListener("click", ev => addToLogbook(ev.currentTarget.dataset.logId || "vwce"));
+    document.getElementById("search-input").addEventListener("input", renderScanner);
+    document.getElementById("filter-mode").addEventListener("change", renderScanner);
+    ["chk-cause", "chk-fund", "chk-drop"].forEach(id => document.getElementById(id).addEventListener("change", updateCustomReboundCheck));
+
+    document.addEventListener("click", ev => {
+      const card = ev.target.closest(".etf-card");
+      if (card && card.dataset.etfId) openDetail(card.dataset.etfId);
+      const logBtn = ev.target.closest(".btn-log-detail");
+      if (logBtn && logBtn.dataset.logDetail) {
+        addToLogbook(logBtn.dataset.logDetail);
+        logBtn.textContent = "✓ Im Logbuch gespeichert!";
+      }
+      const rbBtn = ev.target.closest(".btn-log-rebound");
+      if (rbBtn && rbBtn.dataset.logRebound) {
+        addToLogbook(rbBtn.dataset.logRebound, "PANIK-DIP / REBOUND");
+        rbBtn.textContent = "✓ Geloggt!";
+      }
+      const delBtn = ev.target.closest(".btn-del-pos");
+      if (delBtn) {
+        depotPositions.splice(Number(delBtn.dataset.delIdx), 1);
+        saveJSON("etf_v4_depot", depotPositions);
+        renderDepot();
+      }
+    });
+
+    document.getElementById("btn-add-depot").addEventListener("click", () => {
+      const etfId = document.getElementById("add-depot-etf").value;
+      const posRaw = parseFloat(document.getElementById("add-depot-pos").value);
+      const rateRaw = parseFloat(document.getElementById("add-depot-rate").value);
+      const perfRaw = parseFloat(document.getElementById("add-depot-perf").value);
+      const existing = depotPositions.find(p => p.etfId === etfId);
+      if (existing) {
+        if (!isNaN(posRaw) && posRaw >= 0) existing.position = posRaw;
+        if (!isNaN(rateRaw) && rateRaw >= 0) existing.monthly = rateRaw;
+        if (!isNaN(perfRaw)) existing.perf = perfRaw;
+      } else {
+        depotPositions.push({ etfId, position: (!isNaN(posRaw) && posRaw >= 0) ? posRaw : 0, monthly: (!isNaN(rateRaw) && rateRaw >= 0) ? rateRaw : 50, perf: !isNaN(perfRaw) ? perfRaw : 0 });
+      }
+      saveJSON("etf_v4_depot", depotPositions);
+      renderDepot();
+      document.getElementById("add-depot-pos").value = "";
+      document.getElementById("add-depot-rate").value = "";
+      document.getElementById("add-depot-perf").value = "";
+      const fb = document.getElementById("depot-feedback");
+      fb.textContent = "✓ Gespeichert & Klumpenrisiko aktualisiert.";
+      fb.classList.remove("hidden");
+      setTimeout(() => fb.classList.add("hidden"), 2200);
+    });
+
+    document.getElementById("btn-reset-depot").addEventListener("click", () => { depotPositions = DEFAULT_DEPOT.map(x => ({ ...x })); saveJSON("etf_v4_depot", depotPositions); renderDepot(); });
+    document.getElementById("btn-clear-logbook").addEventListener("click", () => { signalLogbook = []; saveJSON("etf_v4_logbook", signalLogbook); renderLogbook(); updateHeroStatsOnly(); });
+    document.getElementById("logbook-list").addEventListener("click", ev => {
+      const b = ev.target.closest("[data-close-signal]"); if (!b) return;
+      const item = signalLogbook.find(x => x.id === b.dataset.closeSignal); if (!item || item.status === "closed") return;
+      const e = etfs.find(x => x.id === item.etfId); if (!e) return;
+      item.exitPrice = e.price; item.status = "closed"; item.closedAt = new Date().toISOString();
+      saveJSON("etf_v4_logbook", signalLogbook); renderLogbook(); updateHeroStatsOnly();
+    });
+    document.getElementById("btn-export-data").addEventListener("click", () => {
+      const payload = { version: 7, exportedAt: new Date().toISOString(), depotPositions, signalLogbook, chartObservations, marketHistory, priceAlerts: userPriceAlerts };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"}); const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "etf-genius-backup.json"; a.click(); URL.revokeObjectURL(url);
+    });
+    document.getElementById("btn-import-data").addEventListener("click", () => document.getElementById("import-data-file").click());
+    document.getElementById("import-data-file").addEventListener("change", async ev => {
+      const file = ev.target.files && ev.target.files[0]; if (!file) return;
+      try { const data = JSON.parse(await file.text());
+        if (!data || !Array.isArray(data.depotPositions) || !Array.isArray(data.signalLogbook)) throw new Error("Ungültiges Backupformat");
+        depotPositions = data.depotPositions.filter(x => etfs.some(e => e.id === x.etfId));
+        signalLogbook = data.signalLogbook.filter(x => etfs.some(e => e.id === x.etfId) && Number(x.entryPrice) > 0); chartObservations = Array.isArray(data.chartObservations) ? data.chartObservations.filter(x=>etfs.some(e=>e.id===x.etfId)&&Number(x.price)>0&&x.at) : chartObservations; marketHistory = data.marketHistory && typeof data.marketHistory === "object" ? data.marketHistory : marketHistory; userPriceAlerts = Array.isArray(data.priceAlerts) ? data.priceAlerts : userPriceAlerts; saveJSON("genius_price_alerts",userPriceAlerts); renderPriceAlerts(); saveMarketHistory(); saveJSON("etf_v5_observations", chartObservations);
+        saveJSON("etf_v4_depot", depotPositions); saveJSON("etf_v4_logbook", signalLogbook); renderDepot(); renderLogbook(); updateHeroStatsOnly(); alert("Backup importiert.");
+      } catch(err) { alert("Import fehlgeschlagen: " + err.message); } finally { ev.target.value = ""; }
+    });
+    ["projection-rate","projection-inflation","projection-fees"].forEach(id => document.getElementById(id).addEventListener("input", renderDepot));
+    document.getElementById("btn-mode-toggle").addEventListener("click", ev => { sparplanMode = !sparplanMode; ev.currentTarget.textContent = sparplanMode ? "🌱 Sparplan-Modus" : "⚡ Impuls-Modus"; runEngine(); });
+    document.getElementById("btn-trigger-catalyst").addEventListener("click", () => { activeCatalystIdx = (activeCatalystIdx + 1) % CATALYSTS.length; runEngine(); });
+
+
+    // Android/PWA: Installationsdialog, lokale Kursalarme und Order-Vorbereitung.
+    let deferredInstallPrompt = null;
+    let userPriceAlerts = loadJSON("genius_price_alerts", []);
+    let marketRefreshTimer = null;
+    function registerPWA() {
+      const autoRefresh=document.getElementById("market-auto-refresh");
+      autoRefresh.checked=localStorage.getItem("genius_market_auto_refresh")==="1";
+      autoRefresh.addEventListener("change",()=>{localStorage.setItem("genius_market_auto_refresh",autoRefresh.checked?"1":"0");});
+      if(marketRefreshTimer) clearInterval(marketRefreshTimer);
+      marketRefreshTimer=setInterval(()=>{if(autoRefresh.checked && document.visibilityState==="visible" && marketSettings.apiKey && marketSettings[document.getElementById("chart-etf-select").value||etfs[0].id]?.symbol) fetchMarketData();},60*60*1000);
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("Service Worker:", err));
+      }
+      window.addEventListener("beforeinstallprompt", ev => { ev.preventDefault(); deferredInstallPrompt = ev; document.getElementById("btn-install-app").classList.remove("hidden"); });
+      window.addEventListener("appinstalled", () => { document.getElementById("btn-install-app").classList.add("hidden"); deferredInstallPrompt = null; });
+      document.getElementById("btn-install-app").addEventListener("click", async () => {
+        if (!deferredInstallPrompt) { alert("In Chrome: Menü ⋮ > App installieren oder Zum Startbildschirm hinzufügen."); return; }
+        deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null;
+        document.getElementById("btn-install-app").classList.add("hidden");
+      });
+    }
+    function renderPriceAlerts() {
+      const box=document.getElementById("alerts-list"); if(!box) return;
+      box.innerHTML=userPriceAlerts.length ? userPriceAlerts.map(a=>{const e=etfs.find(x=>x.id===a.etfId);return `<div class="flex items-center justify-between gap-2 rounded-lg bg-slate-950 border border-slate-800 p-2"><span>${e?e.name:a.etfId} · ${a.direction==="above"?"über":"unter"} ${Number(a.price).toFixed(2)} ${a.currency||"EUR"} · ${a.active?"aktiv":"ausgelöst"}</span><button type="button" data-delete-alert="${a.id}" class="text-rose-300 px-2">Entfernen</button></div>`;}).join("") : '<p class="text-slate-500">Noch keine Kursalarme angelegt.</p>';
+    }
+    async function addPriceAlert() {
+      const id=document.getElementById("chart-etf-select").value || etfs[0].id;
+      const price=Number(document.getElementById("alert-price").value);
+      if(!(price>0)) { alert("Bitte einen gültigen Zielkurs eingeben."); return; }
+      if(!window.isSecureContext || !("Notification" in window)) { alert("Benachrichtigungen benötigen eine sichere HTTPS-Verbindung und einen unterstützten Browser."); return; }
+      const permission=await Notification.requestPermission();
+      if(permission!=="granted") { alert("Benachrichtigungen wurden nicht freigegeben. Du kannst den Alarm trotzdem später erneut einrichten."); return; }
+      userPriceAlerts.push({id:"alert-"+Date.now(),etfId:id,price,direction:document.getElementById("alert-direction").value,currency:(etfs.find(x=>x.id===id)||{}).currency||"EUR",active:true,createdAt:new Date().toISOString()});
+      saveJSON("genius_price_alerts",userPriceAlerts); document.getElementById("alert-price").value=""; renderPriceAlerts();
+      new Notification("GENIUS: Kursalarm gespeichert",{body:"Der Alarm wird beim nächsten Kursdatenabruf geprüft."});
+    }
+    function checkPriceAlerts(etfId, latestPrice) {
+      if(!Number.isFinite(latestPrice)) return;
+      userPriceAlerts.forEach(a=>{
+        if(a.etfId!==etfId || !a.active) return;
+        const hit=a.direction==="above" ? latestPrice>=a.price : latestPrice<=a.price;
+        if(hit) {
+          a.active=false; a.triggeredAt=new Date().toISOString(); a.triggeredPrice=latestPrice;
+          if("Notification" in window && Notification.permission==="granted") new Notification("GENIUS Kursalarm",{body:`${etfId.toUpperCase()}: ${latestPrice.toFixed(2)} ${a.currency} hat deinen Zielkurs ${a.price.toFixed(2)} erreicht.`});
+        }
+      });
+      saveJSON("genius_price_alerts",userPriceAlerts); renderPriceAlerts();
+    }
+    function populateTradePrep() {
+      const sel=document.getElementById("tr-prep-etf"); if(!sel) return;
+      sel.innerHTML=etfs.map(e=>`<option value="${e.id}">${e.name} (${e.isin})</option>`).join("");
+      renderTradePrep();
+    }
+    function renderTradePrep() {
+      const sel=document.getElementById("tr-prep-etf"); if(!sel) return;
+      const e=etfs.find(x=>x.id===sel.value)||etfs[0]; const budget=Number(document.getElementById("tr-prep-budget").value)||0; const limit=Number(document.getElementById("tr-prep-limit").value)||null;
+      const px=limit||Number(e.price); const units=px>0?budget/px:0; const currency=e.currency||"EUR";
+      document.getElementById("tr-prep-summary").innerHTML=`<div class="font-bold text-white">${e.name}</div><div class="mt-1">ISIN: <strong>${e.isin}</strong> · WKN: ${e.wkn}</div><div>Referenzkurs: <strong>${Number(e.price).toFixed(2)} ${currency}</strong> · Quelle: ${e.marketDataSource||"Demo-/Stammdatenwert"}</div><div>Budget: <strong>${budget.toFixed(2)} €</strong> · Rechnerische Stückzahl: <strong>${units.toFixed(4)}</strong></div><div>Limit: ${limit?limit.toFixed(2)+" €":"nicht gesetzt"}</div><p class="text-amber-300 mt-2">Prüfe Handelsplatz, Währung, Spread, Gebühren, Stückelung und Orderart in Trade Republic vor der Bestätigung.</p>`;
+    }
+    function copyTradePrep() {
+      const sel=document.getElementById("tr-prep-etf"); const e=etfs.find(x=>x.id===sel.value)||etfs[0]; const budget=Number(document.getElementById("tr-prep-budget").value)||0; const limit=Number(document.getElementById("tr-prep-limit").value)||0; const px=limit||e.price;
+      const t=`GENIUS Kaufvorbereitung\nETF: ${e.name}\nISIN: ${e.isin}\nWKN: ${e.wkn}\nReferenzkurs: ${e.price} ${e.currency||"EUR"}\nBudget: ${budget} EUR\nLimitkurs: ${limit||"nicht gesetzt"}\nRechnerische Stückzahl: ${(budget/px).toFixed(4)}\nHinweis: Keine Order ausgelöst. Daten und Konditionen vor Kauf in Trade Republic prüfen.`;
+      if(navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(()=>alert("Kaufvorbereitung kopiert."),()=>alert(t)); else alert(t);
+    }
+    document.getElementById("btn-add-alert").addEventListener("click",addPriceAlert);
+    document.getElementById("alerts-list").addEventListener("click",ev=>{const b=ev.target.closest("[data-delete-alert]");if(!b)return;userPriceAlerts=userPriceAlerts.filter(a=>a.id!==b.dataset.deleteAlert);saveJSON("genius_price_alerts",userPriceAlerts);renderPriceAlerts();});
+    document.getElementById("btn-copy-order").addEventListener("click",copyTradePrep);
+    document.getElementById("btn-open-tr").addEventListener("click",()=>window.open("https://traderepublic.com/", "_blank", "noopener,noreferrer"));
+    ["tr-prep-etf","tr-prep-budget","tr-prep-limit"].forEach(id=>document.getElementById(id).addEventListener("input",renderTradePrep));
+    document.getElementById("tr-prep-etf").addEventListener("change",renderTradePrep);
+    registerPWA();
+    populateDepotSelect();
+    populateTradePrep();
+    renderPriceAlerts();
+    document.getElementById("obs-date").value = new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+    populateChartEtfs();
+    applyStoredMarketData();
+    loadMarketSettingsForSelection();
+    updateCustomReboundCheck();
+    runEngine();
+    // Kein künstlicher Kursticker: Werte bleiben statisch, bis echte Daten manuell importiert/ergänzt werden.
+  </script>
+</body>
+</html>
